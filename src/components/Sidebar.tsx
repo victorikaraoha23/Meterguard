@@ -1,0 +1,50 @@
+import { usePathname } from "next/navigation";
+import Link from "next/link";
+
+const navItems = [
+  { name: "Overview", href: "/dashboard", icon: "grid" },
+  { name: "Reconciliation", href: "/dashboard/reconciliation", icon: "refresh-cw" },
+  { name: "Discrepancies", href: "/dashboard/discrepancies", icon: "alert-triangle" },
+  { name: "Meters", href: "/dashboard/meters", icon: "gauge" },
+  { name: "Customers", href: "/dashboard/customers", icon: "users" },
+  { name: "Usage Ingestion", href: "/dashboard/ingestion", icon: "database" },
+  { name: "Reports", href: "/dashboard/reports", icon: "file-text" },
+  { name: "Alerts", href: "/dashboard/alerts", icon: "bell" },
+  { name: "Audit Log", href: "/dashboard/audit", icon: "clipboard" },
+  { name: "Integrations", href: "/dashboard/integrations", icon: "slack" },
+  { name: "Settings", href: "/dashboard/settings", icon: "settings" },
+];
+
+export default function Sidebar() {
+  const pathname = usePathname();
+
+  return (
+    <aside className="fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-[#E5E8EC] flex flex-col">
+      <div className="p-6">
+        <Link href="/dashboard" className="flex items-center gap-2 text-[#17191D] font-semibold text-lg mb-6">
+          <span className="text-[#3157D5]">MG</span>
+          <span>MeterGuard</span>
+        </Link>
+      </div>
+      <nav className="flex-1 px-4 space-y-1">
+        {navItems.map((item) => {
+          const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          return (
+            <Link
+              key={item.name}
+              href={item.href}
+              className={`flex items-center gap-3 px-4 py-3 text-sm rounded-lg transition-colors ${
+                active
+                  ? "bg-[#F1F3F5] text-[#3157D5]"
+                  : "text-[#69717D] hover:bg-[#F1F3F5] hover:text-[#3157D5]"
+              }`}
+            >
+              <span className="w-5 text-center">{item.icon}</span>
+              {item.name}
+            </Link>
+          );
+        })}
+      </nav>
+    </aside>
+  );
+}

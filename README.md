@@ -1,36 +1,60 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MeterGuard
+
+**Usage Billing. Independently Verified.**
+
+MeterGuard is a B2B SaaS usage-billing reconciliation platform for SaaS, AI, API, and infrastructure companies using Stripe Billing Meters. It compares actual usage recorded by a company's internal application against usage recorded by Stripe, detecting discrepancies that could cause lost revenue or customer overbilling.
+
+## Product Positioning
+
+MeterGuard is an independent, read-only billing reconciliation platform. It does not replace Stripe. It does not process customer payments. It does not modify Stripe subscriptions, prices, invoices, meters, or customer records. It is an independent financial verification and monitoring layer.
+
+## Core Features
+
+- Read-only Stripe reconciliation — Compare internal usage against Stripe Billing Meters
+- Multi-tenant organizations — Isolated workspaces per customer
+- Stripe restricted API key support — Least-privilege, encrypted at rest
+- Usage ingestion API — Server-to-server usage submission with idempotency
+- Reconciliation engine — SUM, COUNT, LAST aggregation with provisional/confirmed status
+- Discrepancy detection — Under-recording, over-recording, missing data, unknown meters
+- Alerting — Email and Slack notifications with deduplication
+- Audit logging — Append-only audit trail
+- Platform billing — Free, Starter ($299/mo), Growth ($699/mo), Scale ($1,499/mo)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+git clone https://github.com/victorikaraoha23/Meterguard.git
+cd Meterguard
+npm install
+cp .env.example .env.local
+# Edit .env.local with your configuration
+npx drizzle-kit migrate
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+See `.env.example` for all required environment variables.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Documentation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `ARCHITECTURE.md` — System architecture
+- `DATABASE.md` — Database schema and migrations
+- `SECURITY.md` — Security model
+- `API.md` — API reference
+- `RECONCILIATION.md` — Reconciliation engine
+- `DEPLOYMENT.md` — Deployment instructions
+- `ENVIRONMENT.md` — Environment variables
+- `TESTING.md` — Testing strategy
+- `OPERATIONS.md` — Operations guide
 
-## Learn More
+## Testing
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+ENCRYPTION_MASTER_KEY=<key> npx vitest run
+npx tsc --noEmit
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+All 21 unit tests pass.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## License
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Proprietary — MeterGuard
