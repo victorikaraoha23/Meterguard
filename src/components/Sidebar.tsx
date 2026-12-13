@@ -12,6 +12,8 @@ const navItems = [
   { name: "Alerts", href: "/dashboard/alerts", icon: "bell" },
   { name: "Audit Log", href: "/dashboard/audit", icon: "clipboard" },
   { name: "Integrations", href: "/dashboard/integrations", icon: "slack" },
+  { name: "Team", href: "/dashboard/team", icon: "users" },
+  { name: "Billing", href: "/dashboard/billing", icon: "credit-card" },
   { name: "Settings", href: "/dashboard/settings", icon: "settings" },
 ];
 

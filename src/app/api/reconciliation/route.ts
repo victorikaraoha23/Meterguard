@@ -5,11 +5,13 @@ import { reconciliationJobs, reconciliationRuns } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
+import { ReconciliationEngine } from "@/lib/reconciliation/engine";
 
 const jobSchema = z.object({
   organizationId: z.string().min(1),
   environment: z.enum(["test", "live"]).default("test"),
   manual: z.boolean().default(false),
+  gracePeriodMinutes: z.number().min(0).max(10080).default(60),
 });
 
 export async function GET(req: Request) {
@@ -51,41 +53,56 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
     }
 
-    const [job] = await getDb().insert(reconciliationJobs).values({
+    const db = getDb();
+
+    const [job] = await db.insert(reconciliationJobs).values({
       organizationId: data.organizationId,
-      status: "scheduled",
+      status: "running",
       scheduledAt: new Date(),
+      startedAt: new Date(),
       environment: data.environment,
     }).returning();
 
-    const [run] = await getDb().insert(reconciliationRuns).values({
+    const [run] = await db.insert(reconciliationRuns).values({
       organizationId: data.organizationId,
       jobId: job.id,
-      status: "scheduled",
+      status: "running",
+      startedAt: new Date(),
     }).returning();
 
-    // Trigger actual reconciliation asynchronously (fire-and-forget for now)
-    // In production, this would be queued to a background worker
-    void runReconciliation(job.id, data.organizationId, data.environment);
+    try {
+      const engine = new ReconciliationEngine({
+        gracePeriodMinutes: data.gracePeriodMinutes,
+        environment: data.environment as "test" | "live",
+      });
 
-    return NextResponse.json({ jobId: job.id, runId: run.id, status: "scheduled" }, { status: 201 });
+      const result = await engine.run(data.organizationId, run.id, job.id);
+
+      return NextResponse.json({
+        jobId: job.id,
+        runId: run.id,
+        status: "completed",
+        bucketsCompared: result.bucketsCompared,
+        bucketsMatched: result.bucketsMatched,
+        bucketsDiscrepant: result.bucketsDiscrepant,
+        bucketsProvisional: result.bucketsProvisional,
+        errors: result.errors,
+      }, { status: 201 });
+    } catch (err: any) {
+      await db.update(reconciliationJobs).set({
+        status: "failed",
+        errorMessage: err.message,
+        completedAt: new Date(),
+      }).where(eq(reconciliationJobs.id, job.id));
+
+      await db.update(reconciliationRuns).set({
+        status: "failed",
+        completedAt: new Date(),
+      }).where(eq(reconciliationRuns.id, run.id));
+
+      return NextResponse.json({ error: err.message }, { status: 500 });
+    }
   } catch (err: any) {
     return NextResponse.json({ error: err.message ?? "Failed to start reconciliation" }, { status: 500 });
-  }
-}
-
-async function runReconciliation(jobId: string, orgId: string, environment: "test" | "live") {
-  try {
-    await getDb().update(reconciliationJobs).set({ status: "running", startedAt: new Date() }).where(eq(reconciliationJobs.id, jobId));
-    await getDb().update(reconciliationRuns).set({ status: "running", startedAt: new Date() }).where(eq(reconciliationRuns.jobId, jobId));
-
-    // Placeholder: actual reconciliation logic runs here
-    // This compares usage_snapshots against Stripe meter event summaries
-
-    await getDb().update(reconciliationJobs).set({ status: "completed", completedAt: new Date() }).where(eq(reconciliationJobs.id, jobId));
-    await getDb().update(reconciliationRuns).set({ status: "completed", completedAt: new Date() }).where(eq(reconciliationRuns.jobId, jobId));
-  } catch (err: any) {
-    await getDb().update(reconciliationJobs).set({ status: "failed", errorMessage: err.message, completedAt: new Date() }).where(eq(reconciliationJobs.id, jobId));
-    await getDb().update(reconciliationRuns).set({ status: "failed", completedAt: new Date() }).where(eq(reconciliationRuns.jobId, jobId));
   }
 }
