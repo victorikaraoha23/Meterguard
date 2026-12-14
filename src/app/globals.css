@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-primary: #DF1377;
+    --color-primary-hover: #C20E66;
+    --color-primary-soft: #F9D5E5;
+    --color-on-primary: #FFFFFF;
+
+    --color-bg: #F7F6F2;
+    --color-surface: #ECEAE4;
+    --color-border: #DCD9D0;
+
+    --color-text: #161614;
+    --color-text-muted: #5A5854;
+
+    --grid-minor-size: 16px;
+    --grid-major-size: 64px;
+    --grid-minor-color: rgba(22, 22, 20, 0.045);
+    --grid-major-color: rgba(22, 22, 20, 0.09);
+    --noise-opacity: 0.035;
+  }
+
+  [data-theme="dark"] {
+    --color-primary: #FF3B9A;
+    --color-primary-hover: #FF5CA9;
+    --color-primary-soft: #4A152F;
+    --color-on-primary: #121210;
+
+    --color-bg: #121210;
+    --color-surface: #1E1D1B;
+    --color-border: #2E2D2A;
+
+    --color-text: #F4F2EC;
+    --color-text-muted: #9E9B93;
+
+    --grid-minor-color: rgba(244, 242, 236, 0.055);
+    --grid-major-color: rgba(244, 242, 236, 0.11);
+    --noise-opacity: 0.045;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    margin: 0;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(to right, var(--grid-major-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-major-color) 1px, transparent 1px),
+      linear-gradient(to right, var(--grid-minor-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-minor-color) 1px, transparent 1px);
+    background-size:
+      var(--grid-major-size) var(--grid-major-size),
+      var(--grid-major-size) var(--grid-major-size),
+      var(--grid-minor-size) var(--grid-minor-size),
+      var(--grid-minor-size) var(--grid-minor-size);
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 35%, #000 55%, transparent 100%);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    will-change: transform;
+    opacity: var(--noise-opacity);
+    background-image: repeating-radial-gradient(
+      circle at 0 0,
+      transparent 0,
+      rgba(128, 128, 128, 0.35) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+    background-size: 6px 6px;
+  }
+}
