@@ -33,15 +33,15 @@ export default function Sidebar() {
       <nav className="flex-1 px-4 space-y-1">
         {navItems.map((item) => {
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
+          const baseClasses = "flex items-center gap-3 px-4 py-3 text-sm rounded-lg transition-colors";
+          const activeClasses = active
+            ? "bg-[#F1F3F5] text-[#3157D5]"
+            : "text-[#69717D] hover:bg-[#F1F3F5] hover:text-[#3157D5]";
           return (
             <Link
               key={item.name}
               href={item.href}
-              className={`flex items-center gap-3 px-4 py-3 text-sm rounded-lg transition-colors ${
-                active
-                  ? "bg-[#F1F3F5] text-[#3157D5]"
-                  : "text-[#69717D] hover:bg-[#F1F3F5] hover:text-[#3157D5]"
-              }`}
+              className={`${baseClasses} ${activeClasses}`}
             >
               <span className="w-5 text-center">{item.icon}</span>
               {item.name}

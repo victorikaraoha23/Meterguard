@@ -43,14 +43,15 @@ export default function RegisterPage() {
         <h1 className="text-2xl font-semibold text-[#17191D] mb-2">Create account</h1>
         <p className="text-[#69717D] mb-6">Start verifying your usage billing against Stripe.</p>
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-[#FDF3F2] border border-[#F2CFC8] text-sm text-[#D04444]">
+          <div id="register-error" className="mb-4 p-3 rounded-lg bg-[#FDF3F2] border border-[#F2CFC8] text-sm text-[#D04444]">
             {error}
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-[#69717D] mb-1">Full name</label>
+            <label htmlFor="register-name" className="block text-sm text-[#69717D] mb-1">Full name</label>
             <input
+              id="register-name"
               type="text"
               required
               className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
@@ -59,8 +60,9 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#69717D] mb-1">Email address</label>
+            <label htmlFor="register-email" className="block text-sm text-[#69717D] mb-1">Email address</label>
             <input
+              id="register-email"
               type="email"
               required
               className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
@@ -69,8 +71,9 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#69717D] mb-1">Password</label>
+            <label htmlFor="register-password" className="block text-sm text-[#69717D] mb-1">Password</label>
             <input
+              id="register-password"
               type="password"
               required
               minLength={8}
@@ -80,8 +83,9 @@ export default function RegisterPage() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#69717D] mb-1">Organization name</label>
+            <label htmlFor="register-org" className="block text-sm text-[#69717D] mb-1">Organization name</label>
             <input
+              id="register-org"
               type="text"
               required
               className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
@@ -93,6 +97,7 @@ export default function RegisterPage() {
             type="submit"
             disabled={loading}
             className="w-full py-2 bg-[#3157D5] text-white rounded-lg text-sm font-medium disabled:opacity-50 hover:bg-[#2848a8]"
+            aria-describedby={error ? "register-error" : undefined}
           >
             {loading ? "Creating account..." : "Create account"}
           </button>

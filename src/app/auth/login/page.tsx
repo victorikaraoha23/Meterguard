@@ -41,14 +41,15 @@ export default function LoginPage() {
         <h1 className="text-2xl font-semibold text-[#17191D] mb-2">Sign in</h1>
         <p className="text-[#69717D] mb-6">Access your billing reconciliation dashboard.</p>
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-[#FDF3F2] border border-[#F2CFC8] text-sm text-[#D04444]">
+          <div id="login-error" className="mb-4 p-3 rounded-lg bg-[#FDF3F2] border border-[#F2CFC8] text-sm text-[#D04444]">
             {error}
           </div>
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm text-[#69717D] mb-1">Email address</label>
+            <label htmlFor="login-email" className="block text-sm text-[#69717D] mb-1">Email address</label>
             <input
+              id="login-email"
               type="email"
               required
               className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
@@ -57,8 +58,9 @@ export default function LoginPage() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#69717D] mb-1">Password</label>
+            <label htmlFor="login-password" className="block text-sm text-[#69717D] mb-1">Password</label>
             <input
+              id="login-password"
               type="password"
               required
               className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
@@ -70,6 +72,7 @@ export default function LoginPage() {
             type="submit"
             disabled={loading}
             className="w-full py-2 bg-[#3157D5] text-white rounded-lg text-sm font-medium disabled:opacity-50 hover:bg-[#2848a8]"
+            aria-describedby={error ? "login-error" : undefined}
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>

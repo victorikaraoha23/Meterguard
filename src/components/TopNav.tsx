@@ -18,7 +18,7 @@ export default function TopNav() {
         </select>
       </div>
       <div className="flex items-center gap-4">
-        <button className="relative p-2 text-[#69717D] hover:text-[#17191D]">
+        <button className="relative p-2 text-[#69717D] hover:text-[#17191D]" aria-label="Notifications">
           <span className="w-2 h-2 rounded-full bg-[#D04444] absolute top-1 right-1 border-2 border-white"></span>
           🔔
         </button>
