@@ -4,13 +4,16 @@ import { getDb } from "@/lib/db";
 import { users } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
 
-const JWT_SECRET = process.env.NEXTAUTH_SECRET as string;
-if (!JWT_SECRET) {
-  throw new Error("NEXTAUTH_SECRET is not set");
-}
-
 export const AUTH_COOKIE = "mg_session";
 const SESSION_TTL_DAYS = 30;
+
+function getJwtSecret(): string {
+  const secret = process.env.NEXTAUTH_SECRET;
+  if (!secret) {
+    throw new Error("NEXTAUTH_SECRET is not set");
+  }
+  return secret;
+}
 
 export interface SessionUser {
   id: string;
@@ -29,12 +32,12 @@ export async function verifyPassword(password: string, hash: string): Promise<bo
 }
 
 export function createSessionToken(payload: { userId: string; email: string }): string {
-  return jwt.sign(payload, JWT_SECRET, { expiresIn: `${SESSION_TTL_DAYS}d` });
+  return jwt.sign(payload, getJwtSecret(), { expiresIn: `${SESSION_TTL_DAYS}d` });
 }
 
 export function verifySessionToken(token: string): { userId: string; email: string } | null {
   try {
-    const decoded = jwt.verify(token, JWT_SECRET) as { userId: string; email: string };
+    const decoded = jwt.verify(token, getJwtSecret()) as { userId: string; email: string };
     return decoded;
   } catch {
     return null;
