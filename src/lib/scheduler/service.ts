@@ -1,5 +1,5 @@
 import { getDb } from "@/lib/db";
-import { reconciliationJobs, reconciliationRuns, organizations, stripeConnections } from "@/lib/db/schema";
+import { reconciliationJobs, reconciliationRuns, stripeConnections } from "@/lib/db/schema";
 import { eq, and, sql } from "drizzle-orm";
 import { ReconciliationEngine } from "@/lib/reconciliation/engine";
 

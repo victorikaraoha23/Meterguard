@@ -9,7 +9,7 @@ export default function IngestionPage() {
       <div className="bg-white rounded-xl border border-[#E5E8EC] p-6">
         <h3 className="text-sm font-semibold text-[#17191D] mb-4">API Endpoint</h3>
         <p className="text-sm font-mono text-[#17191D] mb-3">POST /api/v1/usage-snapshots</p>
-        <p className="text-sm text-[#69717D] mb-4">Send usage snapshots authenticated with your organization's ingestion API key.</p>
+        <p className="text-sm text-[#69717D] mb-4">Send usage snapshots authenticated with your organization&apos;s ingestion API key.</p>
 
         <div className="bg-[#F7F8FA] rounded-lg p-4 border border-[#E5E8EC] mb-4">
           <p className="text-xs text-[#69717D] uppercase tracking-wider mb-1">Example Request</p>

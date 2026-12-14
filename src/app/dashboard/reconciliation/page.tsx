@@ -8,7 +8,6 @@ export default async function ReconciliationPage({
   searchParams: { [key: string]: string | string[] | undefined };
 }>) {
   const orgId = (searchParams.organizationId as string) || "demo-org";
-  const environment = ((searchParams.environment as string) || "test") as "test" | "live";
 
   let results: any[] = [];
   try {

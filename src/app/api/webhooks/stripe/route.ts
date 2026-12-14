@@ -26,8 +26,7 @@ export async function POST(req: Request) {
         created: event.created,
         account: event.account,
       },
-      "stripe_platform",
-      secret
+      "stripe_platform"
     );
 
     return NextResponse.json({

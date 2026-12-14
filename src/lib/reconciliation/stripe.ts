@@ -20,8 +20,7 @@ export class StripeUsageRetrieval {
 
   async getMeterSummaries(
     secretKey: string,
-    stripeMeterId: string,
-    environment: "test" | "live"
+    stripeMeterId: string
   ): Promise<Map<string, MeterSummary>> {
     const stripe = this.getStripe(secretKey);
     const summaries = new Map<string, MeterSummary>();
@@ -71,8 +70,7 @@ export class StripeUsageRetrieval {
     stripeMeterId: string,
     stripeCustomerId: string,
     startTime: Date,
-    endTime: Date,
-    environment: "test" | "live"
+    endTime: Date
   ): Promise<{ quantity: string; retrievedAt: Date } | null> {
     const stripe = this.getStripe(secretKey);
 

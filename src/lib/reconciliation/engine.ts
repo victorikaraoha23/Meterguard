@@ -3,16 +3,15 @@ import {
   usageSnapshots,
   stripeCustomers,
   stripePrices,
-  stripeSubscriptions,
   reconciliationResults,
   reconciliationRuns,
-  reconciliationJobs,
   reconciliationRevisions,
   stripeConnections,
+  reconciliationJobs,
 } from "@/lib/db/schema";
-import { eq, and, desc, asc, gte, lt, sql, count } from "drizzle-orm";
+import { eq, and, asc } from "drizzle-orm";
 import { getDb } from "@/lib/db";
-import { encrypt, decrypt } from "@/lib/encryption";
+import { decrypt } from "@/lib/encryption";
 import { stripeUsageRetrieval } from "@/lib/reconciliation/stripe";
 import { createAlertIfThresholdExceeded } from "@/lib/alerts/service";
 
@@ -60,11 +59,9 @@ export interface ReconciliationRunResult {
 function decimalSubtract(a: string, b: string): string {
   // Use BigInt-like decimal arithmetic by scaling to 10 decimal places
   const scale = 10;
-  const scaleFactor = BigInt(10 ** scale);
   const aScaled = toScaledBigInt(a, scale);
   const bScaled = toScaledBigInt(b, scale);
-  const result = aScaled - bScaled;
-  return fromScaledBigInt(result, scale);
+  return (aScaled - bScaled).toString();
 }
 
 function decimalAbs(a: string): string {
@@ -73,13 +70,11 @@ function decimalAbs(a: string): string {
 
 function decimalLt(a: string, b: string): boolean {
   const scale = 10;
-  const scaleFactor = BigInt(10 ** scale);
   return toScaledBigInt(a, scale) < toScaledBigInt(b, scale);
 }
 
 function decimalGt(a: string, b: string): boolean {
   const scale = 10;
-  const scaleFactor = BigInt(10 ** scale);
   return toScaledBigInt(a, scale) > toScaledBigInt(b, scale);
 }
 
@@ -198,7 +193,7 @@ export class ReconciliationEngine {
     let secretKey: string;
     try {
       secretKey = decrypt(connection.encryptedStripeKey);
-    } catch (err) {
+    } catch {
       errors.push("Failed to decrypt Stripe credential");
       return this.finalizeRun(db, runId, jobId, organizationId, results, errors);
     }
@@ -298,10 +293,9 @@ export class ReconciliationEngine {
     try {
       stripeUsage = await stripeUsageRetrieval.getMeterSummaries(
         secretKey,
-        meter.stripeMeterId,
-        this.config.environment
+        meter.stripeMeterId
       );
-    } catch (err: any) {
+    } catch {
       // API error - mark all buckets as API_ERROR
       const apiErrorResults: BucketComparison[] = [];
       for (const snapshot of meterSnapshots) {

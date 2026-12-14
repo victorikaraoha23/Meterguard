@@ -17,14 +17,14 @@ export default function ContactPage() {
       <section className="max-w-4xl mx-auto px-6 py-16">
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold mb-6 tracking-tight">Contact Us</h1>
-          <p className="text-xl text-[#69717D]">Have questions about MeterGuard? We'd love to hear from you.</p>
+          <p className="text-xl text-[#69717D]">We&apos;d love to hear from you.</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-12">
           <div>
             <h2 className="text-2xl font-semibold text-[#17191D] mb-6">Get in Touch</h2>
             <p className="text-sm text-[#69717D] mb-6">
-              Whether you're evaluating MeterGuard for your billing infrastructure or need help with integration, our team is here to help.
+              Whether you&apos;re evaluating MeterGuard for your billing infrastructure or need help with integration, our team is here to help.
             </p>
             <div className="space-y-6">
               <div className="flex items-start gap-4">

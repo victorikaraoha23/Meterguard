@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 
 const STEPS = [
@@ -19,19 +19,12 @@ const STEPS = [
 export default function OnboardingPage() {
   const router = useRouter();
   const [currentStep, setCurrentStep] = useState(1);
-  const [stepData, setStepData] = useState<any>({});
-  const [isLoading, setIsLoading] = useState(false);
-  const [completedSteps, setCompletedSteps] = useState<Set<number>>(new Set());
+  const [, setStepData] = useState<any>({});
 
   const currentStepConfig = STEPS.find((s) => s.id === currentStep);
 
-  const goToStep = (step: number) => {
-    setCurrentStep(step);
-  };
-
   const nextStep = () => {
     if (currentStep < STEPS.length) {
-      setCompletedSteps((prev) => new Set([...prev, currentStep]));
       setCurrentStep(currentStep + 1);
     }
   };

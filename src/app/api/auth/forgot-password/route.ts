@@ -31,8 +31,9 @@ export async function POST(req: Request) {
     // await sendPasswordResetEmail(data.email, resetToken);
 
     return NextResponse.json({ ok: true, message: "If an account exists, a reset link has been sent" });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Request failed" }, { status: 400 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: message ?? "Request failed" }, { status: 400 });
   }
 }
 

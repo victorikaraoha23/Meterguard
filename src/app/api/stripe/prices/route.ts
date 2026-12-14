@@ -70,8 +70,7 @@ export async function POST(req: Request) {
     const secretKey = decrypt(conn.encryptedStripeKey);
 
     const discovered = await stripeDiscovery.discoverPrices(
-      secretKey,
-      environment as "test" | "live"
+      secretKey
     );
 
     for (const price of discovered) {

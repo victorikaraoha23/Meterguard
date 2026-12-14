@@ -39,7 +39,7 @@ export async function GET(req: Request) {
 
     const rules = await getDb().query.alertRules.findMany({
       where: eq(alertRules.organizationId, orgId),
-      orderBy: [(r) => r.createdAt as any],
+      orderBy: [(r) => r.createdAt as unknown as Date],
     });
 
     return NextResponse.json({ rules });

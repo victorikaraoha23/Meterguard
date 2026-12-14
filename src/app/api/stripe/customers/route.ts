@@ -6,7 +6,6 @@ import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
 import { decrypt } from "@/lib/encryption";
 import { stripeDiscovery } from "@/lib/stripe/discovery";
-import Stripe from "stripe";
 
 export async function GET(req: Request) {
   try {
@@ -71,8 +70,7 @@ export async function POST(req: Request) {
     const secretKey = decrypt(conn.encryptedStripeKey);
 
     const discovered = await stripeDiscovery.discoverCustomers(
-      secretKey,
-      environment as "test" | "live"
+      secretKey
     );
 
     // Upsert customers

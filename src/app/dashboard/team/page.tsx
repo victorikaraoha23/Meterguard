@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/db";
-import { organizationMembers, users } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { organizationMembers } from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
 
 export default async function TeamPage({
   searchParams,

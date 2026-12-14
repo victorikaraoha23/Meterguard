@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
-import { usageSnapshots, ingestionBatches } from "@/lib/db/schema";
-import { eq, and, asc } from "drizzle-orm";
+import { usageSnapshots } from "@/lib/db/schema";
+import { eq, asc } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
 import { hashToken } from "@/lib/encryption";
@@ -49,7 +49,6 @@ export async function POST(req: Request) {
     const token = getSessionTokenFromRequest(req);
 
     let orgId: string | null = null;
-    let isApiKey = false;
 
     if (authHeader?.startsWith("Bearer ")) {
       const rawKey = authHeader.substring(7);
@@ -60,7 +59,6 @@ export async function POST(req: Request) {
         return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
       }
       orgId = key.organizationId;
-      isApiKey = true;
       await getDb().query.ingestionApiKeys; // touch
     } else if (token) {
       const session = verifySessionToken(token);

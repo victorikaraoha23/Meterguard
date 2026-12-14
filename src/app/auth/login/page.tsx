@@ -75,7 +75,7 @@ export default function LoginPage() {
           </button>
         </form>
         <p className="mt-6 text-center text-sm text-[#69717D]">
-          Don't have an account?{" "}
+          Don&apos;t have an account?{" "}
           <a href="/auth/register" className="text-[#3157D5] hover:underline font-medium">
             Create account
           </a>

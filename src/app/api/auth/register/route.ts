@@ -5,7 +5,7 @@ import { users } from "@/lib/db/schema";
 import { organizations } from "@/lib/db/schema";
 import { organizationMembers } from "@/lib/db/schema";
 import { eq } from "drizzle-orm";
-import { hashPassword, createUser, createSessionToken, setSessionCookie } from "@/lib/auth";
+import { hashPassword, createSessionToken, setSessionCookie } from "@/lib/auth";
 import { generateToken } from "@/lib/encryption";
 
 const registerSchema = z.object({

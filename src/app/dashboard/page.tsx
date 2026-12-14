@@ -1,9 +1,4 @@
-import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getDashboardStats } from "@/lib/db/queries";
-import { getMember } from "@/lib/db/queries";
-import { organizations } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
-import { getDb } from "@/lib/db";
 
 const statCards = [
   { label: "Parity Score", value: "99.4%", delta: "+0.2% vs last period", color: "#16865B" },

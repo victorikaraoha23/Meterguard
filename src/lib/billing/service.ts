@@ -1,8 +1,7 @@
 import { getDb } from "@/lib/db";
-import { billingAccounts, billingSubscriptions, usageEntitlements, organizations } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { billingAccounts, billingSubscriptions, usageEntitlements } from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
 import Stripe from "stripe";
-
 export interface PlanConfig {
   id: string;
   name: string;

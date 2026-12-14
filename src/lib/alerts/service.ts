@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/db";
-import { alertRules, alertDeliveries, notificationIntegrations, reconciliationResults } from "@/lib/db/schema";
-import { eq, and, gte, sql } from "drizzle-orm";
+import { alertRules, alertDeliveries, notificationIntegrations } from "@/lib/db/schema";
+import { eq, and } from "drizzle-orm";
 
 export interface AlertCheckContext {
   organizationId: string;

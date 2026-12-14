@@ -34,8 +34,7 @@ export class StripeDiscovery {
   }
 
   async discoverCustomers(
-    secretKey: string,
-    environment: "test" | "live"
+    secretKey: string
   ): Promise<DiscoveredCustomer[]> {
     const stripe = this.getStripe(secretKey);
     const customers: DiscoveredCustomer[] = [];
@@ -64,8 +63,7 @@ export class StripeDiscovery {
   }
 
   async discoverPrices(
-    secretKey: string,
-    environment: "test" | "live"
+    secretKey: string
   ): Promise<DiscoveredPrice[]> {
     const stripe = this.getStripe(secretKey);
     const prices: DiscoveredPrice[] = [];
@@ -115,8 +113,7 @@ export class StripeDiscovery {
   }
 
   async discoverSubscriptions(
-    secretKey: string,
-    environment: "test" | "live"
+    secretKey: string
   ): Promise<DiscoveredSubscription[]> {
     const stripe = this.getStripe(secretKey);
     const subscriptions: DiscoveredSubscription[] = [];

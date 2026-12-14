@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { organizations } from "@/lib/db/schema";
 import { organizationMembers } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 
 export async function GET(req: Request) {

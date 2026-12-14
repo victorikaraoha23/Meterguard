@@ -20,7 +20,7 @@ export default function Home() {
             Usage Billing. Independently Verified.
           </h1>
           <p className="text-xl text-[#69717D] mb-8 max-w-2xl mx-auto">
-            MeterGuard compares your application's internal usage against Stripe Billing Meters to
+            MeterGuard compares your application&apos;s internal usage against Stripe Billing Meters to
             detect discrepancies that cause lost revenue or customer overbilling. Read-only access —
             we never modify your Stripe data.
           </p>

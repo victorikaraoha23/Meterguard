@@ -1,5 +1,4 @@
 import { NextResponse } from "next/server";
-import { billingService } from "@/lib/billing/service";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
 import { getDb } from "@/lib/db";

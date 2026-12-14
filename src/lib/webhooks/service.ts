@@ -1,9 +1,8 @@
 import { getDb } from "@/lib/db";
-import { webhookEvents, reconciliationJobs, reconciliationRuns, organizations, stripeConnections, auditLogs } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { webhookEvents, reconciliationJobs, reconciliationRuns, auditLogs } from "@/lib/db/schema";
+import { eq } from "drizzle-orm";
 import { createHmac, timingSafeEqual } from "crypto";
 import { ReconciliationEngine } from "@/lib/reconciliation/engine";
-import { SchedulerService } from "@/lib/scheduler/service";
 
 export interface WebhookEvent {
   id: string;
@@ -55,8 +54,7 @@ export class WebhookService {
    */
   async processEvent(
     event: WebhookEvent,
-    provider: "stripe_platform" | "stripe_customer",
-    signatureSecret: string
+    provider: "stripe_platform" | "stripe_customer"
   ): Promise<{ processed: boolean; organizationId?: string; action?: string }> {
     const db = getDb();
 
@@ -90,7 +88,7 @@ export class WebhookService {
           action = await this.handleInvoiceUpcoming(db, event, organizationId);
           break;
         case "invoice.created":
-          action = await this.handleInvoiceCreated(db, event, organizationId);
+          action = await this.handleInvoiceCreated(db, event);
           break;
         case "customer.updated":
           action = "customer_updated";
@@ -166,10 +164,13 @@ export class WebhookService {
   ): Promise<string> {
     const invoice = event.data.object;
     const customerId = invoice.customer;
+    void customerId;
     const amountDue = invoice.amount_due || 0;
+    void amountDue;
     const dueDate = invoice.due_date
       ? new Date(invoice.due_date * 1000)
       : null;
+    void dueDate;
 
     // Trigger reconciliation for this customer
     if (organizationId) {
@@ -207,9 +208,16 @@ export class WebhookService {
   private async handleInvoiceCreated(
     db: any,
     event: WebhookEvent,
-    organizationId?: string
   ): Promise<string> {
     const invoice = event.data.object;
+    const customerId = invoice.customer;
+    const amountDue = invoice.amount_due || 0;
+    void customerId;
+    void amountDue;
+    const dueDate = invoice.due_date
+      ? new Date(invoice.due_date * 1000)
+      : null;
+    void dueDate;
     return `invoice_created_${invoice.id}`;
   }
 }

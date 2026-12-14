@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { billingService } from "@/lib/billing/service";
+import { createHmac } from "crypto";
 
 export async function POST(req: Request) {
   try {
@@ -15,7 +16,7 @@ export async function POST(req: Request) {
     // Verify signature
     const headerParts = signature.split(",");
     let timestamp: string | undefined;
-    let signatures: string[] = [];
+    const signatures: string[] = [];
 
     for (const part of headerParts) {
       const [key, value] = part.split("=");
@@ -27,8 +28,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid signature header" }, { status: 400 });
     }
 
-    const expected = require("crypto")
-      .createHmac("sha256", secret)
+    const expected = createHmac("sha256", secret)
       .update(`${timestamp}.${payload}`)
       .digest("hex");
 
@@ -57,7 +57,6 @@ export async function POST(req: Request) {
         const planId = session.metadata?.planId;
 
         if (organizationId && planId) {
-          const { createOrUpdateStripeConnection } = await import("@/lib/db/queries");
           await billingService.ensureEntitlements(organizationId, planId);
         }
         break;
@@ -72,7 +71,6 @@ export async function POST(req: Request) {
       }
 
       case "invoice.payment_failed": {
-        const invoice = event.data.object;
         // Handle payment failure - could downgrade plan
         break;
       }

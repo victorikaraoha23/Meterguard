@@ -46,7 +46,7 @@ export default function TermsPage() {
 
           <div>
             <h2 className="text-xl font-semibold text-[#17191D] mb-3">5. No Warranty</h2>
-            <p className="text-sm text-[#69717D]">MeterGuard is provided "as is" without warranty of any kind. We do not guarantee the detection of all billing discrepancies or the accuracy of financial impact estimates where pricing models cannot be faithfully reproduced.</p>
+            <p className="text-sm text-[#69717D]">MeterGuard is provided &quot;as is&quot; without warranty of any kind. We do not guarantee the detection of all billing discrepancies or the accuracy of financial impact estimates where pricing models cannot be faithfully reproduced.</p>
           </div>
 
           <div>

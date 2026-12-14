@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/db";
 import * as schema from "@/lib/db/schema";
-import { eq, and, desc, asc, ilike, count, sql, lt, gte } from "drizzle-orm";
+import { eq, and, gte, lt, desc, count } from "drizzle-orm";
 
 // ===== Tenant-scoped organization access =====
 
@@ -62,6 +62,7 @@ export function createOrUpdateStripeConnection(orgId: string, data: {
 }) {
   const existing = getStripeConnection(orgId, data.environment);
   // Upsert handled by caller; here we just insert or update
+  void existing;
   return getDb().insert(schema.stripeConnections).values({
     organizationId: orgId,
     encryptedStripeKey: data.encryptedStripeKey,

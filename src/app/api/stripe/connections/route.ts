@@ -4,7 +4,7 @@ import { stripeConnections } from "@/lib/db/schema";
 import { eq, and } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
-import { encrypt, decrypt } from "@/lib/encryption";
+import { decrypt } from "@/lib/encryption";
 import Stripe from "stripe";
 
 export async function GET(req: Request) {
@@ -48,7 +48,7 @@ export async function GET(req: Request) {
         const account = await (stripe as any).accounts.retrieve();
         stripeAccountId = account.id;
         connectionStatus = "connected";
-      } catch (err: any) {
+      } catch {
         connectionStatus = "error";
       }
     }
@@ -91,7 +91,7 @@ export async function POST(req: Request) {
     try {
       const account = await (stripe as any).accounts.retrieve();
       stripeAccountId = account.id;
-    } catch (err: any) {
+    } catch {
       return NextResponse.json({ error: "Invalid Stripe API key" }, { status: 400 });
     }
 
