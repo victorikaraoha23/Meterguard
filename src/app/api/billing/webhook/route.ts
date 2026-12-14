@@ -1,9 +1,11 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import { createHmac, timingSafeEqual } from "crypto";
 
-export async function POST(_req: Request) {
-  const signature = _req.headers.get("stripe-signature");
-  const body = await _req.text();
+export async function POST(req: Request) {
+  const signature = req.headers.get("stripe-signature");
+  const body = await req.text();
 
   if (!signature || !process.env.STRIPE_PLATFORM_WEBHOOK_SECRET) {
     return NextResponse.json({ error: { code: "webhook_unauthorized", message: "Webhook secret not configured" } }, { status: 401 });

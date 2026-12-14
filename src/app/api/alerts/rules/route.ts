@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
@@ -42,7 +44,7 @@ export async function POST(req: Request) {
     const data = ruleSchema.parse(body);
 
     const [rule] = await db.insert(require("@/lib/db/schema").alertRules).values({
-      id: generateId(),
+      id: Math.random().toString(36).substring(2, 18),
       ...data,
     }).returning();
 
@@ -53,8 +55,4 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-}
-
-function generateId(): string {
-  return Math.random().toString(36).substring(2, 18);
 }

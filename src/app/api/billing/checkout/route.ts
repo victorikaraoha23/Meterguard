@@ -1,8 +1,10 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 
-export async function POST(_req: Request) {
+export async function POST(req: Request) {
   try {
-    await _req.json();
+    await req.json();
     return NextResponse.json({
       success: true,
       sessionId: "cs_test_" + Math.random().toString(36).substring(2),

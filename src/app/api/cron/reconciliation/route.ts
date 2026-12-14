@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import { batchReconcile, type ReconciliationInput } from "@/lib/reconciliation/engine";
 import { getDb } from "@/lib/db";

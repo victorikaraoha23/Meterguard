@@ -1,8 +1,10 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 
-export async function POST(_req: Request) {
+export async function POST(req: Request) {
   try {
-    await _req.json();
+    await req.json();
     return NextResponse.json({
       success: true,
       url: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"}/billing/portal`,

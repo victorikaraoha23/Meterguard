@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 
@@ -29,7 +31,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     const [integration] = await db.insert(require("@/lib/db/schema").notificationIntegrations).values({
-      id: generateId(),
+      id: Math.random().toString(36).substring(2, 18),
       organizationId: body.organizationId,
       type: body.type,
       webhookUrl: body.webhookUrl,
@@ -43,8 +45,4 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-}
-
-function generateId(): string {
-  return Math.random().toString(36).substring(2, 18);
 }

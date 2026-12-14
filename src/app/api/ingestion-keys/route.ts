@@ -1,3 +1,5 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
@@ -37,9 +39,9 @@ export async function POST(req: Request) {
     const data = keySchema.parse(body);
 
     const [key] = await db.insert(require("@/lib/db/schema").ingestionApiKeys).values({
-      id: generateId(),
+      id: Math.random().toString(36).substring(2, 18),
       ...data,
-      keyHash: generateHash(),
+      keyHash: Math.random().toString(36).substring(2),
     }).returning();
 
     return NextResponse.json({ key: { ...key, keyHash: "***" } }, { status: 201 });
@@ -49,12 +51,4 @@ export async function POST(req: Request) {
       { status: 400 }
     );
   }
-}
-
-function generateId(): string {
-  return Math.random().toString(36).substring(2, 18);
-}
-
-function generateHash(): string {
-  return Math.random().toString(36).substring(2);
 }

@@ -1,10 +1,12 @@
+export const runtime = "nodejs";
+
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { getDb } from "@/lib/db";
 
 const idParamSchema = z.object({ id: z.string() });
 
-export async function GET(req: Request, { params }: { params: { id: string } }) {
+export async function GET(_req: Request, { params }: { params: { id: string } }) {
   const db = getDb();
   if (!db) {
     return NextResponse.json({ error: { code: "db_not_configured", message: "Database not configured" } }, { status: 503 });
@@ -47,7 +49,7 @@ export async function PATCH(req: Request, { params }: { params: { id: string } }
   }
 }
 
-export async function DELETE(req: Request, { params }: { params: { id: string } }) {
+export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
   const db = getDb();
   if (!db) {
     return NextResponse.json({ error: { code: "db_not_configured", message: "Database not configured" } }, { status: 503 });
