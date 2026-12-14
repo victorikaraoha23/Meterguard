@@ -23,12 +23,16 @@ export async function GET(req: Request) {
   });
 
   return NextResponse.json({
-    organizations: members.map((m) => ({
-      id: m.organization.id,
-      name: m.organization.name,
-      slug: m.organization.slug,
-      role: m.role,
-    })),
+    organizations: members.map((m) => {
+      const org = Array.isArray(m.organization) ? m.organization[0] : m.organization;
+      if (!org) return null;
+      return {
+        id: org.id,
+        name: org.name,
+        slug: org.slug,
+        role: m.role,
+      };
+    }).filter(Boolean),
   });
 }
 
