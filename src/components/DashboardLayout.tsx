@@ -7,7 +7,7 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="min-h-screen bg-[#F7F8FA]">
+    <div className="min-h-screen bg-[#F7F6F2]">
       <Sidebar />
       <div className="ml-64">
         <TopNav />

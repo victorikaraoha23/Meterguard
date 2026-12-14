@@ -67,16 +67,16 @@ export default function PricingPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] text-[#17191D]">
-      <nav className="border-b border-[#E5E8EC] bg-white sticky top-0 z-20">
+    <div className="min-h-screen bg-[#F7F6F2] text-[#161614]">
+      <nav className="border-b border-[#DCD9D0] bg-[#ECEAE4] sticky top-0 z-20">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-[#3157D5] font-semibold">MG</span>
+            <span className="text-[#DF1377] font-semibold">MG</span>
             <span className="font-bold text-xl">MeterGuard</span>
           </div>
           <div className="flex items-center gap-4">
-            <a href="/" className="text-sm text-[#69717D] hover:text-[#3157D5]">Back to Home</a>
-            <a href="/auth/register" className="px-4 py-2 bg-[#3157D5] text-white rounded-lg text-sm hover:bg-[#2848a8]">Start Free Audit</a>
+            <a href="/" className="text-sm text-[#5A5854] hover:text-[#DF1377]">Back to Home</a>
+            <a href="/auth/register" className="px-4 py-2 bg-[#DF1377] text-white rounded-lg text-sm hover:bg-[#C20E66]">Start Free Audit</a>
           </div>
         </div>
       </nav>
@@ -86,29 +86,29 @@ export default function PricingPage() {
           <h1 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">
             Simple, transparent pricing
           </h1>
-          <p className="text-xl text-[#69717D] mb-8 max-w-2xl mx-auto">
+          <p className="text-xl text-[#5A5854] mb-8 max-w-2xl mx-auto">
             Choose the plan that fits your usage billing reconciliation needs. All plans include read-only Stripe access — we never modify your Stripe data.
           </p>
         </div>
 
         <div className="grid md:grid-cols-4 gap-6 max-w-7xl mx-auto">
           {plans.map((plan) => (
-            <div key={plan.id} className={`rounded-xl border p-8 ${plan.id === "growth" ? "border-[#3157D5] bg-[#F1F3F5]" : "border-[#E5E8EC] bg-white"}`}>
+            <div key={plan.id} className={`rounded-xl border p-8 ${plan.id === "growth" ? "border-[#DF1377] bg-[#F9D5E5]" : "border-[#DCD9D0] bg-[#ECEAE4]"}`}>
               {plan.highlights.includes("Most popular") && (
                 <div className="mb-4">
-                  <span className="px-2 py-1 text-xs font-semibold text-[#3157D5] bg-[#3157D5]/10 rounded">Most popular</span>
+                  <span className="px-2 py-1 text-xs font-semibold text-[#DF1377] bg-[#F9D5E5]/10 rounded">Most popular</span>
                 </div>
               )}
-              <h3 className="text-lg font-semibold text-[#17191D] mb-2">{plan.name}</h3>
+              <h3 className="text-lg font-semibold text-[#161614] mb-2">{plan.name}</h3>
               <div className="flex items-baseline mb-6">
-                <span className="text-3xl font-bold text-[#17191D]">{plan.price}</span>
-                <span className="text-sm text-[#69717D] ml-1">{plan.period}</span>
+                <span className="text-3xl font-bold text-[#161614]">{plan.price}</span>
+                <span className="text-sm text-[#5A5854] ml-1">{plan.period}</span>
               </div>
-              <p className="text-sm text-[#69717D] mb-6">{plan.description}</p>
+              <p className="text-sm text-[#5A5854] mb-6">{plan.description}</p>
               <ul className="space-y-3 mb-8">
                 {plan.features.map((f, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-[#69717D]">
-                    <span className="w-2 h-2 rounded-full bg-[#3157D5]/20 mt-2 shrink-0">{plan.isFree ? "✓" : ""}</span>
+                  <li key={i} className="flex items-start gap-2 text-sm text-[#5A5854]">
+                    <span className="w-2 h-2 rounded-full bg-[#DF1377]/20 mt-2 shrink-0">{plan.isFree ? "✓" : ""}</span>
                     {f}
                   </li>
                 ))}
@@ -116,8 +116,8 @@ export default function PricingPage() {
               <button
                 className={`w-full py-3 rounded-lg text-sm font-semibold transition-colors ${
                   plan.isFree
-                    ? "bg-[#3157D5] text-white hover:bg-[#2848a8]"
-                    : "border border-[#E5E8EC] text-[#17191D] hover:bg-[#F1F3F5]"
+                    ? "bg-[#DF1377] text-white hover:bg-[#C20E66]"
+                    : "border border-[#DCD9D0] text-[#161614] hover:bg-[#F7F6F2]"
                 }`}
               >
                 {plan.isFree ? "Get Started Free" : "Contact Sales"}
@@ -127,23 +127,23 @@ export default function PricingPage() {
         </div>
 
         <div className="mt-16 text-center">
-          <h2 className="text-2xl font-semibold text-[#17191D] mb-8">Frequently Asked Questions</h2>
+          <h2 className="text-2xl font-semibold text-[#161614] mb-8">Frequently Asked Questions</h2>
           <div className="max-w-2xl mx-auto space-y-4">
-            <div className="border border-[#E5E8EC] rounded-lg p-6">
-              <h4 className="font-semibold text-[#17191D] mb-2">Is MeterGuard read-only?</h4>
-              <p className="text-sm text-[#69717D]">Yes. MeterGuard never modifies your Stripe subscriptions, prices, invoices, meters, or customer records. We only read usage data for reconciliation.</p>
+            <div className="border border-[#DCD9D0] rounded-lg p-6">
+              <h4 className="font-semibold text-[#161614] mb-2">Is MeterGuard read-only?</h4>
+              <p className="text-sm text-[#5A5854]">Yes. MeterGuard never modifies your Stripe subscriptions, prices, invoices, meters, or customer records. We only read usage data for reconciliation.</p>
             </div>
-            <div className="border border-[#E5E8EC] rounded-lg p-6">
-              <h4 className="font-semibold text-[#17191D] mb-2">What Stripe permissions do I need?</h4>
-              <p className="text-sm text-[#69717D]">We require a restricted API key with read-only access to Billing Meters. We never request write permissions.</p>
+            <div className="border border-[#DCD9D0] rounded-lg p-6">
+              <h4 className="font-semibold text-[#161614] mb-2">What Stripe permissions do I need?</h4>
+              <p className="text-sm text-[#5A5854]">We require a restricted API key with read-only access to Billing Meters. We never request write permissions.</p>
             </div>
-            <div className="border border-[#E5E8EC] rounded-lg p-6">
-              <h4 className="font-semibold text-[#17191D] mb-2">Can I change plans later?</h4>
-              <p className="text-sm text-[#69717D]">Yes. You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing period.</p>
+            <div className="border border-[#DCD9D0] rounded-lg p-6">
+              <h4 className="font-semibold text-[#161614] mb-2">Can I change plans later?</h4>
+              <p className="text-sm text-[#5A5854]">Yes. You can upgrade or downgrade your plan at any time. Changes take effect at the start of your next billing period.</p>
             </div>
-            <div className="border border-[#E5E8EC] rounded-lg p-6">
-              <h4 className="font-semibold text-[#17191D] mb-2">Do you store my Stripe API key?</h4>
-              <p className="text-sm text-[#69717D]">We store your Stripe restricted API key encrypted at rest using AES-256-GCM. The encryption key is managed by you and never stored in our database.</p>
+            <div className="border border-[#DCD9D0] rounded-lg p-6">
+              <h4 className="font-semibold text-[#161614] mb-2">Do you store my Stripe API key?</h4>
+              <p className="text-sm text-[#5A5854]">We store your Stripe restricted API key encrypted at rest using AES-256-GCM. The encryption key is managed by you and never stored in our database.</p>
             </div>
           </div>
         </div>
