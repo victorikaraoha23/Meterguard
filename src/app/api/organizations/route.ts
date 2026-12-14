@@ -61,7 +61,7 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ organization: { id: org.id, name: org.name, slug: org.slug, role: "owner" } }, { status: 201 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to create organization" }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to create organization" }, { status: 400 });
   }
 }

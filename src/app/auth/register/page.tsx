@@ -26,8 +26,8 @@ export default function RegisterPage() {
         return;
       }
       window.location.href = "/dashboard";
-    } catch (err: any) {
-      setError(err.message || "Registration failed");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err) || "Registration failed");
     } finally {
       setLoading(false);
     }

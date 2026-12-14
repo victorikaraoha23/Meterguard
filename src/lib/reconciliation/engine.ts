@@ -253,9 +253,9 @@ export class ReconciliationEngine {
           provisionalCutoff
         );
         results.push(...meterResults);
-      } catch (err: any) {
+      } catch (err) {
         errors.push(
-          `Meter ${meter.stripeMeterId} reconciliation failed: ${err.message}`
+          `Meter ${meter.stripeMeterId} reconciliation failed: ${err instanceof Error ? err.message : String(err)}`
         );
       }
     }

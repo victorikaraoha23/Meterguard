@@ -36,7 +36,7 @@ export async function POST(req: Request) {
       organizationId: result.organizationId,
       action: result.action,
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
   }
 }

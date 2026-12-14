@@ -32,8 +32,8 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ customers, environment });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list customers" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list customers" }, { status: 500 });
   }
 }
 
@@ -109,7 +109,7 @@ export async function POST(req: Request) {
       customers: discovered,
       environment,
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Customer discovery failed" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Customer discovery failed" }, { status: 500 });
   }
 }

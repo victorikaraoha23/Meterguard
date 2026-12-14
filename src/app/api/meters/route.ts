@@ -28,8 +28,8 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ meters, environment });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list meters" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list meters" }, { status: 500 });
   }
 }
 
@@ -108,7 +108,7 @@ export async function POST(req: Request) {
       meters: results.map((r: any) => r[0]),
       environment,
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Meter sync failed" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Meter sync failed" }, { status: 500 });
   }
 }

@@ -64,7 +64,7 @@ export async function POST(req: Request) {
     });
     setSessionCookie(res, token);
     return res;
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Registration failed" }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Registration failed" }, { status: 400 });
   }
 }

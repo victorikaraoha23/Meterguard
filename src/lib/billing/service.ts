@@ -266,8 +266,8 @@ export class BillingService {
         status: stripeSub.status,
         planId: sub.stripePriceId,
       };
-    } catch (err: any) {
-      console.error("Subscription sync failed:", err.message);
+    } catch (err) {
+      console.error("Subscription sync failed:", err instanceof Error ? err.message : String(err));
       return null;
     }
   }

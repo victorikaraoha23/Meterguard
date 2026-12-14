@@ -68,7 +68,7 @@ export async function PUT(req: Request) {
       .where(eq(users.id, user.id));
 
     return NextResponse.json({ ok: true, message: "Password reset successfully" });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Reset failed" }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Reset failed" }, { status: 400 });
   }
 }

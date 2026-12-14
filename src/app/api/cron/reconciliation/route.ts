@@ -21,9 +21,9 @@ export async function GET(req: Request) {
       reconciliations: results.length,
       results,
     });
-  } catch (err: any) {
+  } catch (err) {
     return NextResponse.json(
-      { error: err.message ?? "Scheduled reconciliation failed" },
+      { error: err instanceof Error ? err.message : String(err) ?? "Scheduled reconciliation failed" },
       { status: 500 }
     );
   }

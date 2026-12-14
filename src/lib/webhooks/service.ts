@@ -114,14 +114,14 @@ export class WebhookService {
       }
 
       return { processed: true, organizationId, action };
-    } catch (err: any) {
+    } catch (err) {
       // Don't mark as processed so it can be retried
       await db.insert(auditLogs).values({
         organizationId,
         action: `webhook_error_${event.type}`,
         entityType: "webhook_event",
         entityId: event.id,
-        newValues: JSON.stringify({ error: err.message }),
+        newValues: JSON.stringify({ error: err instanceof Error ? err.message : String(err) }),
       });
       throw err;
     }
@@ -196,9 +196,9 @@ export class WebhookService {
         });
 
         await engine.run(organizationId, run.id, job.id);
-      } catch (err: any) {
+      } catch (err) {
         // Reconciliation failure shouldn't fail webhook processing
-        console.error("Reconciliation triggered by webhook failed:", err.message);
+        console.error("Reconciliation triggered by webhook failed:", err instanceof Error ? err.message : String(err));
       }
     }
 

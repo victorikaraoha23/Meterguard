@@ -24,8 +24,8 @@ export default function LoginPage() {
         return;
       }
       window.location.href = "/dashboard";
-    } catch (err: any) {
-      setError(err.message || "Login failed");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : String(err) || "Login failed");
     } finally {
       setLoading(false);
     }

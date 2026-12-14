@@ -52,10 +52,10 @@ export class StripeDiscovery {
       }
 
       return customers;
-    } catch (err: any) {
-      if (err.statusCode === 401 || err.statusCode === 403) {
+    } catch (err) {
+      if (err instanceof Error && "statusCode" in err && (err.statusCode === 401 || err.statusCode === 403)) {
         throw new Error(
-          `Stripe authentication or permission error: ${err.message}`
+          `Stripe authentication or permission error: ${err instanceof Error ? err.message : String(err)}`
         );
       }
       throw err;
@@ -102,10 +102,10 @@ export class StripeDiscovery {
       }
 
       return prices;
-    } catch (err: any) {
-      if (err.statusCode === 401 || err.statusCode === 403) {
+    } catch (err) {
+      if (err instanceof Error && "statusCode" in err && (err.statusCode === 401 || err.statusCode === 403)) {
         throw new Error(
-          `Stripe authentication or permission error: ${err.message}`
+          `Stripe authentication or permission error: ${err instanceof Error ? err.message : String(err)}`
         );
       }
       throw err;
@@ -132,10 +132,10 @@ export class StripeDiscovery {
       }
 
       return subscriptions;
-    } catch (err: any) {
-      if (err.statusCode === 401 || err.statusCode === 403) {
+    } catch (err) {
+      if (err instanceof Error && "statusCode" in err && (err.statusCode === 401 || err.statusCode === 403)) {
         throw new Error(
-          `Stripe authentication or permission error: ${err.message}`
+          `Stripe authentication or permission error: ${err instanceof Error ? err.message : String(err)}`
         );
       }
       throw err;

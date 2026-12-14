@@ -124,7 +124,7 @@ export async function GET(req: Request) {
         "Content-Disposition": `attachment; filename="meterguard-reconciliation-${orgId}-${Date.now()}.json"`,
       },
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Export failed" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Export failed" }, { status: 500 });
   }
 }

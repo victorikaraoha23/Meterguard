@@ -32,8 +32,8 @@ export async function POST(req: Request) {
       .where(eq(users.id, user.id));
 
     return NextResponse.json({ ok: true, message: "Email verified successfully" });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Verification failed" }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Verification failed" }, { status: 400 });
   }
 }
 

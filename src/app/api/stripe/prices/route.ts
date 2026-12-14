@@ -32,8 +32,8 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ prices, environment });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list prices" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list prices" }, { status: 500 });
   }
 }
 
@@ -92,7 +92,7 @@ export async function POST(req: Request) {
       prices: discovered,
       environment,
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Price discovery failed" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Price discovery failed" }, { status: 500 });
   }
 }

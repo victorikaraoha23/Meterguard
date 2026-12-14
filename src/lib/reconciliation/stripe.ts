@@ -47,16 +47,16 @@ export class StripeUsageRetrieval {
           retrievedAt: new Date(),
         });
       }
-    } catch (err: any) {
+    } catch (err) {
       // Check for authentication/permission errors
-      if (err.statusCode === 401 || err.statusCode === 403) {
+      if (err instanceof Error && "statusCode" in err && (err.statusCode === 401 || err.statusCode === 403)) {
         throw new Error(
-          `Stripe authentication or permission error: ${err.message}. Ensure the restricted API key has read access to billing meters.`
+          `Stripe authentication or permission error: ${err instanceof Error ? err.message : String(err)}. Ensure the restricted API key has read access to billing meters.`
         );
       }
-      if (err.statusCode === 429) {
+      if (err instanceof Error && "statusCode" in err && err.statusCode === 429) {
         throw new Error(
-          `Stripe rate limit exceeded. Retry with backoff: ${err.message}`
+          `Stripe rate limit exceeded. Retry with backoff: ${err instanceof Error ? err.message : String(err)}`
         );
       }
       throw err;
@@ -90,8 +90,8 @@ export class StripeUsageRetrieval {
         quantity: response.total_quantity?.toString() || "0",
         retrievedAt: new Date(),
       };
-    } catch (err: any) {
-      if (err.statusCode === 404) {
+    } catch (err) {
+      if (err instanceof Error && "statusCode" in err && err.statusCode === 404) {
         return null; // No data for this customer/meter
       }
       throw err;
@@ -107,10 +107,10 @@ export class StripeUsageRetrieval {
     try {
       const account = await (stripe as any).accounts.retrieve();
       return { valid: true, accountId: account.id };
-    } catch (err: any) {
+    } catch (err) {
       return {
         valid: false,
-        error: err.message || "Unknown Stripe connection error",
+        error: (err instanceof Error ? err.message : String(err)) || "Unknown Stripe connection error",
       };
     }
   }

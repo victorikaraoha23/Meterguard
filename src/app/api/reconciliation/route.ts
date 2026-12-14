@@ -34,8 +34,8 @@ export async function GET(req: Request) {
     const runs = await getReconciliationRuns(orgId, 50);
 
     return NextResponse.json({ runs });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list runs" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list runs" }, { status: 500 });
   }
 }
 
@@ -89,10 +89,10 @@ export async function POST(req: Request) {
         bucketsProvisional: result.bucketsProvisional,
         errors: result.errors,
       }, { status: 201 });
-    } catch (err: any) {
+    } catch (err) {
       await db.update(reconciliationJobs).set({
         status: "failed",
-        errorMessage: err.message,
+        errorMessage: err instanceof Error ? err.message : String(err),
         completedAt: new Date(),
       }).where(eq(reconciliationJobs.id, job.id));
 
@@ -101,9 +101,9 @@ export async function POST(req: Request) {
         completedAt: new Date(),
       }).where(eq(reconciliationRuns.id, run.id));
 
-      return NextResponse.json({ error: err.message }, { status: 500 });
+      return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
     }
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to start reconciliation" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to start reconciliation" }, { status: 500 });
   }
 }

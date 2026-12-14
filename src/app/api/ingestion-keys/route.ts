@@ -38,8 +38,8 @@ export async function GET(req: Request) {
     }));
 
     return NextResponse.json({ keys: safeKeys });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list API keys" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list API keys" }, { status: 500 });
   }
 }
 
@@ -83,8 +83,8 @@ export async function POST(req: Request) {
       createdAt: key.createdAt,
       warning: "Store this key securely. It will not be shown again.",
     }, { status: 201 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to create API key" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to create API key" }, { status: 500 });
   }
 }
 
@@ -125,7 +125,7 @@ export async function DELETE(req: Request) {
       .where(eq(ingestionApiKeys.id, keyId));
 
     return NextResponse.json({ ok: true, revokedAt: new Date() });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to revoke API key" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to revoke API key" }, { status: 500 });
   }
 }

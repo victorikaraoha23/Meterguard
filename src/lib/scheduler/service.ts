@@ -111,10 +111,10 @@ export class SchedulerService {
           bucketsProvisional: result.bucketsProvisional,
           errors: result.errors,
         };
-      } catch (err: any) {
+      } catch (err) {
         await db.update(reconciliationJobs).set({
           status: "failed",
-          errorMessage: err.message,
+          errorMessage: err instanceof Error ? err.message : String(err),
           completedAt: new Date(),
         }).where(eq(reconciliationJobs.id, job.id));
 
@@ -133,7 +133,7 @@ export class SchedulerService {
           bucketsMatched: 0,
           bucketsDiscrepant: 0,
           bucketsProvisional: 0,
-          errors: [err.message],
+          errors: [err instanceof Error ? err.message : String(err)],
         };
       }
     } finally {

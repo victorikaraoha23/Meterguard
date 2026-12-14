@@ -62,8 +62,8 @@ export async function GET(req: Request) {
       lastSyncAt: connection.lastSyncAt,
       connectionStatus,
     });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to get Stripe connection" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to get Stripe connection" }, { status: 500 });
   }
 }
 
@@ -104,8 +104,8 @@ export async function POST(req: Request) {
     });
 
     return NextResponse.json({ ok: true, stripeAccountId, environment });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to connect Stripe" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to connect Stripe" }, { status: 500 });
   }
 }
 
@@ -129,7 +129,7 @@ export async function DELETE(req: Request) {
     await deleteStripeConnection(orgId!, environment);
 
     return NextResponse.json({ ok: true });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to disconnect Stripe" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to disconnect Stripe" }, { status: 500 });
   }
 }

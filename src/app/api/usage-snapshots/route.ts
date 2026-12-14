@@ -39,8 +39,8 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ snapshots });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list snapshots" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list snapshots" }, { status: 500 });
   }
 }
 
@@ -118,9 +118,9 @@ export async function POST(req: Request) {
           ingestionBatchId: batch.id,
         });
         successCount++;
-      } catch (err: any) {
+      } catch (err) {
         errorCount++;
-        errors.push({ snapshot, error: err.message });
+        errors.push({ snapshot, error: err instanceof Error ? err.message : String(err) });
       }
     }
 
@@ -139,7 +139,7 @@ export async function POST(req: Request) {
       errorCount,
       errors: errors.slice(0, 10),
     }, { status: errorCount > 0 && successCount === 0 ? 400 : 201 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Ingestion failed" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Ingestion failed" }, { status: 500 });
   }
 }

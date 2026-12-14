@@ -44,8 +44,8 @@ export async function GET(req: Request) {
     });
 
     return NextResponse.json({ rules });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to list alert rules" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list alert rules" }, { status: 500 });
   }
 }
 
@@ -81,8 +81,8 @@ export async function POST(req: Request) {
     }).returning();
 
     return NextResponse.json({ rule }, { status: 201 });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to create alert rule" }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to create alert rule" }, { status: 400 });
   }
 }
 
@@ -122,8 +122,8 @@ export async function PATCH(req: Request) {
       .returning();
 
     return NextResponse.json({ rule });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to update alert rule" }, { status: 400 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to update alert rule" }, { status: 400 });
   }
 }
 
@@ -155,7 +155,7 @@ export async function DELETE(req: Request) {
     );
 
     return NextResponse.json({ ok: true });
-  } catch (err: any) {
-    return NextResponse.json({ error: err.message ?? "Failed to delete alert rule" }, { status: 500 });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to delete alert rule" }, { status: 500 });
   }
 }
