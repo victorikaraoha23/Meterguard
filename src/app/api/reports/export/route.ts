@@ -90,7 +90,7 @@ export async function GET(req: Request) {
     // JSON format
     const jsonContent = JSON.stringify(
       {
-        organizationId,
+        organizationId: orgId,
         exportedAt: new Date().toISOString(),
         recordCount: results.length,
         results: results.map((r) => ({

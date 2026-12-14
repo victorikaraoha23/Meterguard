@@ -22,10 +22,10 @@ export interface DiscoveredSubscription {
 
 export class StripeDiscovery {
   private currentKey: string | null = null;
-  private stripe: Stripe | null = null;
+  private stripe: any | null = null;
   private apiVersion = "2026-12-12";
 
-  private getStripe(secretKey: string): Stripe {
+  private getStripe(secretKey: string): any {
     if (!this.stripe || this.currentKey !== secretKey) {
       this.stripe = new Stripe(secretKey, { apiVersion: this.apiVersion as any });
       this.currentKey = secretKey;

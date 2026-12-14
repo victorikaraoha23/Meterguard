@@ -6,6 +6,7 @@ import {
   stripeSubscriptions,
   reconciliationResults,
   reconciliationRuns,
+  reconciliationJobs,
   reconciliationRevisions,
   stripeConnections,
 } from "@/lib/db/schema";
@@ -86,7 +87,7 @@ function decimalEq(a: string, b: string): boolean {
   return a === b;
 }
 
-function toScaledBigInt(value: string, scale: number): BigInt {
+function toScaledBigInt(value: string, scale: number): bigint {
   const parts = value.split(".");
   const intPart = parts[0] || "0";
   const fracPart = (parts[1] || "").padEnd(scale, "0").slice(0, scale);
@@ -96,7 +97,7 @@ function toScaledBigInt(value: string, scale: number): BigInt {
   return BigInt(combined) * BigInt(sign);
 }
 
-function fromScaledBigInt(value: BigInt, scale: number): string {
+function fromScaledBigInt(value: bigint, scale: number): string {
   const sign = value < 0 ? "-" : "";
   const abs = value < 0 ? -value : value;
   const str = abs.toString().padStart(scale + 1, "0");

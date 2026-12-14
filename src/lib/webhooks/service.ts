@@ -23,7 +23,7 @@ export class WebhookService {
     secret: string
   ): boolean {
     try {
-      const [timestamp, signatures] = signature.split(",").reduce(
+      const reduced = signature.split(",").reduce(
         (acc: { t?: string; v?: string[] }, part) => {
           const [key, value] = part.split("=");
           if (key === "t") acc.t = value;
@@ -32,6 +32,8 @@ export class WebhookService {
         },
         {} as { t?: string; v?: string[] }
       );
+      const timestamp = reduced.t;
+      const signatures = reduced.v;
 
       if (!timestamp || !signatures?.length) return false;
 

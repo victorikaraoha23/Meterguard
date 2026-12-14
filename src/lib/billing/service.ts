@@ -9,7 +9,7 @@ export interface PlanConfig {
   description: string;
   price: number; // monthly price in dollars
   stripePriceId: string | null; // set when Stripe platform is configured
-  metersLimit: number;
+  metersLimit: number | null;
   reconciliationFrequency: "daily" | "hourly";
   maxMonthlyVolume: number | null; // dollars of metered billing
   emailAlerts: boolean;
@@ -53,7 +53,7 @@ export const PLANS: Record<string, PlanConfig> = {
     description: "Unlimited meters, hourly reconciliation, pre-invoice monitoring, advanced alerts",
     price: 699,
     stripePriceId: null,
-    metersLimit: null, // unlimited
+    metersLimit: null as number | null, // unlimited
     reconciliationFrequency: "hourly",
     maxMonthlyVolume: 250000,
     emailAlerts: true,
@@ -67,7 +67,7 @@ export const PLANS: Record<string, PlanConfig> = {
     description: "Multi-workspace, advanced reconciliation rules, higher execution limits, custom monitoring",
     price: 1499,
     stripePriceId: null,
-    metersLimit: null,
+    metersLimit: null as number | null,
     reconciliationFrequency: "hourly",
     maxMonthlyVolume: null,
     emailAlerts: true,
@@ -78,10 +78,10 @@ export const PLANS: Record<string, PlanConfig> = {
 };
 
 export class BillingService {
-  private stripe: Stripe | null = null;
+  private stripe: any | null = null;
   private apiVersion = "2026-12-12";
 
-  private getStripe(): Stripe | null {
+  private getStripe(): any | null {
     const secretKey = process.env.STRIPE_PLATFORM_SECRET_KEY;
     if (!secretKey) return null;
     if (!this.stripe) {
@@ -177,7 +177,7 @@ export class BillingService {
       ],
       mode: "subscription",
       success_url: successUrl,
-      cancel_url: cancel_url,
+      cancel_url: cancelUrl,
       subscription_data: {
         metadata: { organizationId, planId },
       },

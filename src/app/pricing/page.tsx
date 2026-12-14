@@ -13,7 +13,7 @@ export default function PricingPage() {
         "Basic discrepancy report",
         "Read-only Stripe access",
       ],
-      highlights: [],
+      highlights: [] as string[],
       isFree: true,
     },
     {
@@ -30,7 +30,7 @@ export default function PricingPage() {
         "Up to $50,000 monthly metered billing volume",
         "Read-only Stripe access",
       ],
-      highlights: [],
+      highlights: [] as string[],
     },
     {
       id: "growth",
@@ -62,7 +62,7 @@ export default function PricingPage() {
         "Custom monitoring configuration",
         "Read-only Stripe access",
       ],
-      highlights: [],
+      highlights: [] as string[],
     },
   ];
 

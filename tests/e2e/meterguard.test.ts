@@ -100,7 +100,8 @@ test.describe("MeterGuard E2E Tests", () => {
   });
 
   test("Responsive design - mobile navigation", async ({ page }) => {
-    await page.goto("/", { viewport: { width: 375, height: 667 } });
+    await page.goto("/");
+    await page.setViewportSize({ width: 375, height: 667 });
     await expect(page.locator("text=MeterGuard")).toBeVisible();
     await expect(page.locator("text=Start Free Audit")).toBeVisible();
   });
