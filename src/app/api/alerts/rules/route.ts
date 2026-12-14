@@ -1,3 +1,4 @@
+export const runtime = 'nodejs';
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { alertRules } from "@/lib/db/schema";

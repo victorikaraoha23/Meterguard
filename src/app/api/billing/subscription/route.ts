@@ -1,3 +1,4 @@
+export const runtime = 'nodejs';
 import { NextResponse } from "next/server";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
