@@ -4,7 +4,6 @@ const nextConfig = {
     unoptimized: true,
   },
   productionBrowserSourceMaps: false,
-  serverComponentsExternalPackages: ['pg', 'drizzle-orm'],
 };
 
 export default nextConfig;

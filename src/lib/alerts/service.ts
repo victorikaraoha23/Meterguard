@@ -136,7 +136,7 @@ export class AlertService {
 
       // Deliver alert
       const delivered = await this.deliverAlert(
-        rule,
+        rule as AlertRule,
         matchingIntegration,
         context
       );
