@@ -23,44 +23,44 @@ export default async function AuditPage({
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-semibold text-[#17191D]">Audit Log</h1>
-        <p className="text-[#69717D]">Append-only audit trail of all organization actions.</p>
+        <h1 className="text-2xl font-semibold text-[#161614]">Audit Log</h1>
+        <p className="text-[#5A5854]">Append-only audit trail of all organization actions.</p>
       </div>
 
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#E5E8EC]">
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Timestamp</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Action</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Entity</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Entity ID</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Details</th>
+            <tr className="border-b border-[#DCD9D0]">
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Timestamp</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Action</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Entity</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Entity ID</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Details</th>
             </tr>
           </thead>
           <tbody>
             {logs.length === 0 ? (
               <tr>
-                <td colSpan={5} className="py-8 text-center text-[#69717D]">
+                <td colSpan={5} className="py-8 text-center text-[#5A5854]">
                   No audit events yet.
                 </td>
               </tr>
             ) : (
               logs.map((log) => (
-                <tr key={log.id} className="border-b border-[#E5E8EC] hover:bg-[#F7F8FA] transition-colors">
-                  <td className="py-4 text-sm text-[#17191D] font-mono">
+                <tr key={log.id} className="border-b border-[#DCD9D0] hover:bg-[#F7F6F2] transition-colors">
+                  <td className="py-4 text-sm text-[#161614] font-mono">
                     {log.createdAt ? new Date(log.createdAt).toLocaleString() : "Unknown"}
                   </td>
-                  <td className="py-4 text-sm text-[#17191D]">{log.action}</td>
-                  <td className="py-4 text-sm text-[#17191D] font-mono">{log.entityType}</td>
-                  <td className="py-4 text-sm text-[#17191D] font-mono">{log.entityId || "—"}</td>
-                  <td className="py-4 text-sm text-[#17191D]">
+                  <td className="py-4 text-sm text-[#161614]">{log.action}</td>
+                  <td className="py-4 text-sm text-[#161614] font-mono">{log.entityType}</td>
+                  <td className="py-4 text-sm text-[#161614] font-mono">{log.entityId || "—"}</td>
+                  <td className="py-4 text-sm text-[#161614]">
                     {log.newValues ? (
-                      <span className="text-xs text-[#69717D]">
+                      <span className="text-xs text-[#5A5854]">
                         {log.newValues.length > 100 ? log.newValues.substring(0, 100) + "..." : log.newValues}
                       </span>
                     ) : (
-                      <span className="text-xs text-[#69717D]">—</span>
+                      <span className="text-xs text-[#5A5854]">—</span>
                     )}
                   </td>
                 </tr>

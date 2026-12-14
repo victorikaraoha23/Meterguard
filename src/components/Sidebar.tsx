@@ -23,10 +23,10 @@ export default function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed left-0 top-0 bottom-0 w-64 bg-white border-r border-[#E5E8EC] flex flex-col">
+    <aside className="fixed left-0 top-0 bottom-0 w-64 bg-[#ECEAE4] border-r border-[#DCD9D0] flex flex-col">
       <div className="p-6">
-        <Link href="/dashboard" className="flex items-center gap-2 text-[#17191D] font-semibold text-lg mb-6">
-          <span className="text-[#3157D5]">MG</span>
+        <Link href="/dashboard" className="flex items-center gap-2 text-[#161614] font-semibold text-lg mb-6">
+          <span className="text-[#DF1377]">MG</span>
           <span>MeterGuard</span>
         </Link>
       </div>
@@ -35,8 +35,8 @@ export default function Sidebar() {
           const active = pathname === item.href || pathname.startsWith(item.href + "/");
           const baseClasses = "flex items-center gap-3 px-4 py-3 text-sm rounded-lg transition-colors";
           const activeClasses = active
-            ? "bg-[#F1F3F5] text-[#3157D5]"
-            : "text-[#69717D] hover:bg-[#F1F3F5] hover:text-[#3157D5]";
+            ? "bg-[#F9D5E5] text-[#DF1377]"
+            : "text-[#5A5854] hover:bg-[#ECEAE4] hover:text-[#DF1377]";
           return (
             <Link
               key={item.name}

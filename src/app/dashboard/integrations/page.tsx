@@ -22,23 +22,23 @@ export default async function IntegrationsPage({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#17191D]">Integrations</h1>
-          <p className="text-[#69717D]">Connect external services for notifications and data export.</p>
+          <h1 className="text-2xl font-semibold text-[#161614]">Integrations</h1>
+          <p className="text-[#5A5854]">Connect external services for notifications and data export.</p>
         </div>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="bg-white rounded-xl border border-[#E5E8EC] p-6">
-          <h3 className="text-sm font-semibold text-[#17191D] mb-4">Slack Notifications</h3>
-          <p className="text-sm text-[#69717D] mb-4">Send alert notifications to a Slack channel via incoming webhook.</p>
+        <div className="bg-[#ECEAE4] rounded-xl border border-[#DCD9D0] p-6">
+          <h3 className="text-sm font-semibold text-[#161614] mb-4">Slack Notifications</h3>
+          <p className="text-sm text-[#5A5854] mb-4">Send alert notifications to a Slack channel via incoming webhook.</p>
           
           {integrations.find((i) => i.type === "slack") ? (
             <div className="space-y-3">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#16865B]"></span>
-                <span className="text-sm text-[#17191D]">Connected</span>
+                <span className="text-sm text-[#161614]">Connected</span>
               </div>
-              <button className="px-4 py-2 border border-[#E5E8EC] text-[#17191D] rounded-lg text-sm hover:bg-[#F1F3F5]">
+              <button className="px-4 py-2 border border-[#DCD9D0] text-[#161614] rounded-lg text-sm hover:bg-[#F7F6F2]">
                 Disconnect
               </button>
             </div>
@@ -47,30 +47,30 @@ export default async function IntegrationsPage({
               <input
                 type="text"
                 placeholder="Slack webhook URL"
-                className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 text-sm"
+                className="w-full border border-[#DCD9D0] rounded-lg px-3 py-2 text-sm"
               />
-              <button className="px-4 py-2 bg-[#3157D5] text-white rounded-lg text-sm hover:bg-[#2848a8] w-full">
+              <button className="px-4 py-2 bg-[#DF1377] text-white rounded-lg text-sm hover:bg-[#C20E66] w-full">
                 Connect Slack
               </button>
             </div>
           )}
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E8EC] p-6">
-          <h3 className="text-sm font-semibold text-[#17191D] mb-4">Stripe Integration</h3>
-          <p className="text-sm text-[#69717D] mb-4">Connect customer Stripe accounts for read-only reconciliation.</p>
-          <button className="px-4 py-2 bg-[#3157D5] text-white rounded-lg text-sm hover:bg-[#2848a8] w-full">
+        <div className="bg-[#ECEAE4] rounded-xl border border-[#DCD9D0] p-6">
+          <h3 className="text-sm font-semibold text-[#161614] mb-4">Stripe Integration</h3>
+          <p className="text-sm text-[#5A5854] mb-4">Connect customer Stripe accounts for read-only reconciliation.</p>
+          <button className="px-4 py-2 bg-[#DF1377] text-white rounded-lg text-sm hover:bg-[#C20E66] w-full">
             Manage Stripe Connections
           </button>
         </div>
 
-        <div className="bg-white rounded-xl border border-[#E5E8EC] p-6">
-          <h3 className="text-sm font-semibold text-[#17191D] mb-4">Email Notifications</h3>
-          <p className="text-sm text-[#69717D] mb-4">Receive discrepancy alerts via email.</p>
+        <div className="bg-[#ECEAE4] rounded-xl border border-[#DCD9D0] p-6">
+          <h3 className="text-sm font-semibold text-[#161614] mb-4">Email Notifications</h3>
+          <p className="text-sm text-[#5A5854] mb-4">Receive discrepancy alerts via email.</p>
           <div className="space-y-3">
             <label className="flex items-center gap-2">
-              <input type="checkbox" className="rounded text-[#3157D5]" />
-              <span className="text-sm text-[#17191D]">Enable email alerts</span>
+              <input type="checkbox" className="rounded text-[#DF1377]" />
+              <span className="text-sm text-[#161614]">Enable email alerts</span>
             </label>
           </div>
         </div>

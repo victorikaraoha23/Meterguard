@@ -32,14 +32,14 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA]">
-      <div className="w-full max-w-md bg-white rounded-xl border border-[#E5E8EC] p-8">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F6F2]">
+      <div className="w-full max-w-md bg-[#ECEAE4] rounded-xl border border-[#DCD9D0] p-8">
         <div className="mb-8">
-          <span className="text-[#3157D5] font-semibold">MG</span>
-          <span className="ml-1 text-xl font-bold text-[#17191D]">MeterGuard</span>
+          <span className="text-[#DF1377] font-semibold">MG</span>
+          <span className="ml-1 text-xl font-bold text-[#161614]">MeterGuard</span>
         </div>
-        <h1 className="text-2xl font-semibold text-[#17191D] mb-2">Sign in</h1>
-        <p className="text-[#69717D] mb-6">Access your billing reconciliation dashboard.</p>
+        <h1 className="text-2xl font-semibold text-[#161614] mb-2">Sign in</h1>
+        <p className="text-[#5A5854] mb-6">Access your billing reconciliation dashboard.</p>
         {error && (
           <div id="login-error" className="mb-4 p-3 rounded-lg bg-[#FDF3F2] border border-[#F2CFC8] text-sm text-[#D04444]">
             {error}
@@ -47,23 +47,23 @@ export default function LoginPage() {
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="login-email" className="block text-sm text-[#69717D] mb-1">Email address</label>
+            <label htmlFor="login-email" className="block text-sm text-[#5A5854] mb-1">Email address</label>
             <input
               id="login-email"
               type="email"
               required
-              className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
+              className="w-full border border-[#DCD9D0] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#DF1377]"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
           </div>
           <div>
-            <label htmlFor="login-password" className="block text-sm text-[#69717D] mb-1">Password</label>
+            <label htmlFor="login-password" className="block text-sm text-[#5A5854] mb-1">Password</label>
             <input
               id="login-password"
               type="password"
               required
-              className="w-full border border-[#E5E8EC] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#3157D5]"
+              className="w-full border border-[#DCD9D0] rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#DF1377]"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
             />
@@ -71,15 +71,15 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2 bg-[#3157D5] text-white rounded-lg text-sm font-medium disabled:opacity-50 hover:bg-[#2848a8]"
+            className="w-full py-2 bg-[#DF1377] text-white rounded-lg text-sm font-medium disabled:opacity-50 hover:bg-[#C20E66]"
             aria-describedby={error ? "login-error" : undefined}
           >
             {loading ? "Signing in..." : "Sign in"}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-[#69717D]">
+        <p className="mt-6 text-center text-sm text-[#5A5854]">
           Don&apos;t have an account?{" "}
-          <a href="/auth/register" className="text-[#3157D5] hover:underline font-medium">
+          <a href="/auth/register" className="text-[#DF1377] hover:underline font-medium">
             Create account
           </a>
         </p>

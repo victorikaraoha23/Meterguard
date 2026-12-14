@@ -27,9 +27,9 @@ export default async function ReconciliationPage({
     missing_internal_data: "#C58A20",
     missing_stripe_data: "#C58A20",
     provisional: "#C58A20",
-    pending: "#69717D",
+    pending: "#5A5854",
     api_error: "#D04444",
-    unsupported_configuration: "#69717D",
+    unsupported_configuration: "#5A5854",
     investigation_required: "#C58A20",
   };
 
@@ -37,10 +37,10 @@ export default async function ReconciliationPage({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold text-[#17191D]">Reconciliation</h1>
-          <p className="text-[#69717D]">Compare internal usage against Stripe Billing Meters.</p>
+          <h1 className="text-2xl font-semibold text-[#161614]">Reconciliation</h1>
+          <p className="text-[#5A5854]">Compare internal usage against Stripe Billing Meters.</p>
         </div>
-        <button className="px-4 py-2 bg-[#3157D5] text-white rounded-lg text-sm hover:bg-[#2848a8]">
+        <button className="px-4 py-2 bg-[#DF1377] text-white rounded-lg text-sm hover:bg-[#C20E66]">
           Run Reconciliation
         </button>
       </div>
@@ -48,38 +48,38 @@ export default async function ReconciliationPage({
       <div className="overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#E5E8EC]">
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Customer</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Meter</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Event</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Bucket</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium text-right">Internal</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium text-right">Stripe</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium text-right">Delta</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium text-right">Variance</th>
-              <th className="pb-3 text-xs text-[#69717D] font-medium">Status</th>
+            <tr className="border-b border-[#DCD9D0]">
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Customer</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Meter</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Event</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Bucket</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium text-right">Internal</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium text-right">Stripe</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium text-right">Delta</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium text-right">Variance</th>
+              <th className="pb-3 text-xs text-[#5A5854] font-medium">Status</th>
             </tr>
           </thead>
           <tbody>
             {results.length === 0 ? (
               <tr>
-                <td colSpan={9} className="py-8 text-center text-[#69717D]">
+                <td colSpan={9} className="py-8 text-center text-[#5A5854]">
                   No reconciliation results yet. Connect Stripe and ingest usage data to begin.
                 </td>
               </tr>
             ) : (
               results.map((r) => (
-                <tr key={r.id} className="border-b border-[#E5E8EC] hover:bg-[#F7F8FA] transition-colors">
-                  <td className="py-4 text-sm text-[#17191D] font-mono">{r.stripeCustomerId}</td>
-                  <td className="py-4 text-sm text-[#17191D] font-mono">{r.stripeMeterId}</td>
-                  <td className="py-4 text-sm text-[#17191D]">{r.meterEventName}</td>
-                  <td className="py-4 text-sm text-[#17191D]">{new Date(r.bucketStart).toLocaleDateString()}</td>
-                  <td className="py-4 text-sm text-[#17191D] font-mono text-right">{r.internalQuantity}</td>
-                  <td className="py-4 text-sm text-[#17191D] font-mono text-right">{r.stripeQuantity}</td>
+                <tr key={r.id} className="border-b border-[#DCD9D0] hover:bg-[#F7F6F2] transition-colors">
+                  <td className="py-4 text-sm text-[#161614] font-mono">{r.stripeCustomerId}</td>
+                  <td className="py-4 text-sm text-[#161614] font-mono">{r.stripeMeterId}</td>
+                  <td className="py-4 text-sm text-[#161614]">{r.meterEventName}</td>
+                  <td className="py-4 text-sm text-[#161614]">{new Date(r.bucketStart).toLocaleDateString()}</td>
+                  <td className="py-4 text-sm text-[#161614] font-mono text-right">{r.internalQuantity}</td>
+                  <td className="py-4 text-sm text-[#161614] font-mono text-right">{r.stripeQuantity}</td>
                   <td className="py-4 text-sm font-mono text-right">{r.deltaQuantity >= 0 ? "+" : ""}{r.deltaQuantity}</td>
                   <td className="py-4 text-sm font-mono text-right">{r.variancePercentage ? Number(r.variancePercentage).toFixed(2) + "%" : "—"}</td>
                   <td className="py-4 text-sm">
-                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${statusColors[r.reconciliationStatus] ? "bg-" + (statusColors[r.reconciliationStatus] === "#16865B" ? "bg-[#16865B]/10 text-[#16865B]" : statusColors[r.reconciliationStatus] === "#D04444" ? "bg-[#D04444]/10 text-[#D04444]" : "bg-[#C58A20]/10 text-[#C58A20]") : "bg-[#E5E8EC] text-[#69717D]"}`}>
+                    <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium ${statusColors[r.reconciliationStatus] ? `bg-[#16865B]/10 text-[#16865B]` : statusColors[r.reconciliationStatus] === "#D04444" ? "bg-[#D04444]/10 text-[#D04444]" : "bg-[#C58A20]/10 text-[#C58A20]"}`}>
                       {r.reconciliationStatus.replace(/_/g, " ").toUpperCase()}
                     </span>
                   </td>
