@@ -17,10 +17,10 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const orgId = searchParams.get("organizationId");
 
-    if (!orgId) return NextResponse.json({ error: "organizationId is required" }, { status: 400 });
+    if (!orgId)    return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId is required" } }, { status: 400 });
 
     const member = await getMember(orgId, session.userId);
-    if (!member) return NextResponse.json({ error: "Not a member" }, { status: 403 });
+    if (!member)    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Not a member" } }, { status: 403 });
 
     const keys = await getDb().query.ingestionApiKeys.findMany({
       where: eq(ingestionApiKeys.organizationId, orgId),
@@ -39,7 +39,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ keys: safeKeys });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list API keys" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to list API keys" } }, { status: 500 });
   }
 }
 
@@ -49,7 +49,7 @@ export async function POST(req: Request) {
     const { organizationId, name } = body;
 
     if (!organizationId || !name) {
-      return NextResponse.json({ error: "organizationId and name are required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId and name are required" } }, { status: 400 });
     }
 
     const token = getSessionTokenFromRequest(req);
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
 
     const member = await getMember(organizationId, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     // Generate a new ingestion key: mg_{environment}_{random}
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
       warning: "Store this key securely. It will not be shown again.",
     }, { status: 201 });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to create API key" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to create API key" } }, { status: 500 });
   }
 }
 
@@ -105,7 +105,7 @@ export async function DELETE(req: Request) {
 
     const member = await getMember(organizationId, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     // Verify ownership before revoking
@@ -117,7 +117,7 @@ export async function DELETE(req: Request) {
     });
 
     if (!existing) {
-      return NextResponse.json({ error: "API key not found" }, { status: 404 });
+      return NextResponse.json({ error: { code: "NOT_FOUND", message: "API key not found" } }, { status: 404 });
     }
 
     await getDb().update(ingestionApiKeys)
@@ -126,6 +126,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ ok: true, revokedAt: new Date() });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to revoke API key" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to revoke API key" } }, { status: 500 });
   }
 }

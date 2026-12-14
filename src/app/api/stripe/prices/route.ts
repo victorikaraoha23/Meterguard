@@ -19,10 +19,10 @@ export async function GET(req: Request) {
     const orgId = searchParams.get("organizationId");
     const environment = (searchParams.get("environment") || "test") as "test" | "live";
 
-    if (!orgId) return NextResponse.json({ error: "organizationId is required" }, { status: 400 });
+    if (!orgId)    return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId is required" } }, { status: 400 });
 
     const member = await getMember(orgId, session.userId);
-    if (!member) return NextResponse.json({ error: "Not a member" }, { status: 403 });
+    if (!member)    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Not a member" } }, { status: 403 });
 
     const prices = await getDb().query.stripePrices.findMany({
       where: and(
@@ -33,7 +33,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ prices, environment });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list prices" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to list prices" } }, { status: 500 });
   }
 }
 
@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     const { organizationId, environment } = body;
 
     if (!organizationId || !environment) {
-      return NextResponse.json({ error: "organizationId and environment are required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId and environment are required" } }, { status: 400 });
     }
 
     const token = getSessionTokenFromRequest(req);
@@ -53,7 +53,7 @@ export async function POST(req: Request) {
 
     const member = await getMember(organizationId, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     const { stripeConnections } = await import("@/lib/db/schema");
@@ -65,7 +65,7 @@ export async function POST(req: Request) {
     });
 
     if (!conn) {
-      return NextResponse.json({ error: "Stripe not connected for this environment" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Stripe not connected for this environment" } }, { status: 400 });
     }
 
     const secretKey = decrypt(conn.encryptedStripeKey);
@@ -93,6 +93,6 @@ export async function POST(req: Request) {
       environment,
     });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Price discovery failed" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Price discovery failed" } }, { status: 500 });
   }
 }

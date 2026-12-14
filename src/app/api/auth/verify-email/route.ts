@@ -20,11 +20,11 @@ export async function POST(req: Request) {
     });
 
     if (!user) {
-      return NextResponse.json({ error: "Invalid or expired verification token" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Invalid or expired verification token" } }, { status: 400 });
     }
 
     if (user.emailVerificationExpires && new Date(user.emailVerificationExpires) < new Date()) {
-      return NextResponse.json({ error: "Verification token has expired" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Verification token has expired" } }, { status: 400 });
     }
 
     await getDb().update(users)
@@ -33,7 +33,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true, message: "Email verified successfully" });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Verification failed" }, { status: 400 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Verification failed" } }, { status: 400 });
   }
 }
 

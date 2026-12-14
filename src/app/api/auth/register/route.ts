@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 
     const existing = await getDb().query.users.findFirst({ where: eq(users.email, data.email) });
     if (existing) {
-      return NextResponse.json({ error: "An account with this email already exists" }, { status: 409 });
+      return NextResponse.json({ error: { code: "CONFLICT", message: "An account with this email already exists" } }, { status: 409 });
     }
 
     const emailVerificationToken = generateToken();
@@ -65,6 +65,6 @@ export async function POST(req: Request) {
     setSessionCookie(res, token);
     return res;
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Registration failed" }, { status: 400 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Registration failed" } }, { status: 400 });
   }
 }

@@ -27,10 +27,10 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const orgId = searchParams.get("organizationId");
 
-    if (!orgId) return NextResponse.json({ error: "organizationId is required" }, { status: 400 });
+    if (!orgId)    return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId is required" } }, { status: 400 });
 
     const member = await getMember(orgId, session.userId);
-    if (!member) return NextResponse.json({ error: "Not a member" }, { status: 403 });
+    if (!member)    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Not a member" } }, { status: 403 });
 
     const snapshots = await getDb().query.usageSnapshots.findMany({
       where: eq(usageSnapshots.organizationId, orgId),
@@ -40,7 +40,7 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ snapshots });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list snapshots" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to list snapshots" } }, { status: 500 });
   }
 }
 
@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       const { getIngestionKeyByHash } = await import("@/lib/db/queries");
       const key = await getIngestionKeyByHash(keyHash);
       if (!key || key.revokedAt) {
-        return NextResponse.json({ error: "Invalid or revoked API key" }, { status: 401 });
+        return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Invalid or revoked API key" } }, { status: 401 });
       }
       orgId = key.organizationId;
       await getDb().query.ingestionApiKeys; // touch
@@ -66,18 +66,18 @@ export async function POST(req: Request) {
       if (!session) return NextResponse.json({ authenticated: false }, { status: 401 });
       const { searchParams } = new URL(req.url);
       orgId = searchParams.get("organizationId");
-      if (!orgId) return NextResponse.json({ error: "organizationId is required" }, { status: 400 });
+      if (!orgId)    return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId is required" } }, { status: 400 });
       const member = await getMember(orgId, session.userId);
-      if (!member) return NextResponse.json({ error: "Not a member" }, { status: 403 });
+      if (!member)    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Not a member" } }, { status: 403 });
     } else {
-      return NextResponse.json({ error: "Authentication required" }, { status: 401 });
+      return NextResponse.json({ error: { code: "UNAUTHORIZED", message: "Authentication required" } }, { status: 401 });
     }
 
     const body = await req.json();
     const { idempotencyKey, snapshots } = body;
 
     if (!snapshots || !Array.isArray(snapshots)) {
-      return NextResponse.json({ error: "snapshots array is required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "snapshots array is required" } }, { status: 400 });
     }
 
     // Idempotency check
@@ -85,7 +85,7 @@ export async function POST(req: Request) {
       const { getIngestionBatchByIdempotency } = await import("@/lib/db/queries");
       const existing = await getIngestionBatchByIdempotency(orgId!, idempotencyKey);
       if (existing) {
-        return NextResponse.json({ error: "Duplicate idempotency key", batchId: existing.id }, { status: 409 });
+        return NextResponse.json({ error: { code: "DUPLICATE", message: "Duplicate idempotency key", field: "batchId" } }, { status: 409 });
       }
     }
 
@@ -140,6 +140,6 @@ export async function POST(req: Request) {
       errors: errors.slice(0, 10),
     }, { status: errorCount > 0 && successCount === 0 ? 400 : 201 });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Ingestion failed" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Ingestion failed" } }, { status: 500 });
   }
 }

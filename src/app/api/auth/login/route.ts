@@ -18,12 +18,12 @@ export async function POST(req: Request) {
 
     const user = await getDb().query.users.findFirst({ where: eq(users.email, data.email) });
     if (!user) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Invalid email or password" } }, { status: 401 });
     }
 
     const valid = await verifyPassword(data.password, user.passwordHash);
     if (!valid) {
-      return NextResponse.json({ error: "Invalid email or password" }, { status: 401 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Invalid email or password" } }, { status: 401 });
     }
 
     const token = createSessionToken({ userId: user.id, email: user.email });
@@ -34,7 +34,7 @@ export async function POST(req: Request) {
     setSessionCookie(res, token);
     return res;
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Login failed" }, { status: 400 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Login failed" } }, { status: 400 });
   }
 }
 

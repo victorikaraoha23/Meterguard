@@ -62,6 +62,6 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ organization: { id: org.id, name: org.name, slug: org.slug, role: "owner" } }, { status: 201 });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to create organization" }, { status: 400 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to create organization" } }, { status: 400 });
   }
 }

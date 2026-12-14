@@ -22,9 +22,6 @@ export async function GET(req: Request) {
       results,
     });
   } catch (err) {
-    return NextResponse.json(
-      { error: err instanceof Error ? err.message : String(err) ?? "Scheduled reconciliation failed" },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Scheduled reconciliation failed" } }, { status: 500 });
   }
 }

@@ -33,7 +33,8 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ integrations });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message } }, { status: 500 });
   }
 }
 
@@ -53,7 +54,7 @@ export async function POST(req: Request) {
 
     const member = await getMember(organizationId, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     const parsed = integrationSchema.parse(data);
@@ -99,7 +100,7 @@ export async function DELETE(req: Request) {
     const organizationId = searchParams.get("organizationId");
 
     if (!integrationType || !organizationId) {
-      return NextResponse.json({ error: "type and organizationId are required" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "type and organizationId are required" } }, { status: 400 });
     }
 
     const token = getSessionTokenFromRequest(req);
@@ -109,7 +110,7 @@ export async function DELETE(req: Request) {
 
     const member = await getMember(organizationId, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     await getDb().delete(notificationIntegrations).where(
@@ -121,6 +122,7 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
+    const message = err instanceof Error ? err.message : String(err);
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message } }, { status: 500 });
   }
 }

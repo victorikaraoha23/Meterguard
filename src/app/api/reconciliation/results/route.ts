@@ -29,6 +29,6 @@ export async function GET(req: Request) {
 
     return NextResponse.json({ results });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to list results" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to list results" } }, { status: 500 });
   }
 }

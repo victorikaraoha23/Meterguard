@@ -19,10 +19,10 @@ export async function GET(req: Request) {
     const orgId = searchParams.get("organizationId");
     const environment = (searchParams.get("environment") || "test") as "test" | "live";
 
-    if (!orgId) return NextResponse.json({ error: "organizationId is required" }, { status: 400 });
+    if (!orgId)    return NextResponse.json({ error: { code: "INVALID_INPUT", message: "organizationId is required" } }, { status: 400 });
 
     const member = await getMember(orgId, session.userId);
-    if (!member) return NextResponse.json({ error: "Not a member of this organization" }, { status: 403 });
+    if (!member)    return NextResponse.json({ error: { code: "FORBIDDEN", message: "Not a member of this organization" } }, { status: 403 });
 
     const connection = await getDb().query.stripeConnections.findFirst({
       where: and(eq(stripeConnections.organizationId, orgId), eq(stripeConnections.environment, environment)),
@@ -63,7 +63,7 @@ export async function GET(req: Request) {
       connectionStatus,
     });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to get Stripe connection" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to get Stripe connection" } }, { status: 500 });
   }
 }
 
@@ -83,7 +83,7 @@ export async function POST(req: Request) {
 
     const member = await getMember(organizationId, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     // Validate the key by connecting to Stripe
@@ -93,7 +93,7 @@ export async function POST(req: Request) {
       const account = await (stripe as any).accounts.retrieve();
       stripeAccountId = account.id;
     } catch {
-      return NextResponse.json({ error: "Invalid Stripe API key" }, { status: 400 });
+      return NextResponse.json({ error: { code: "INVALID_INPUT", message: "Invalid Stripe API key" } }, { status: 400 });
     }
 
     const { createOrUpdateStripeConnection } = await import("@/lib/db/queries");
@@ -105,7 +105,7 @@ export async function POST(req: Request) {
 
     return NextResponse.json({ ok: true, stripeAccountId, environment });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to connect Stripe" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to connect Stripe" } }, { status: 500 });
   }
 }
 
@@ -122,7 +122,7 @@ export async function DELETE(req: Request) {
 
     const member = await getMember(orgId!, session.userId);
     if (!member || (member.role !== "owner" && member.role !== "admin")) {
-      return NextResponse.json({ error: "Insufficient permissions" }, { status: 403 });
+      return NextResponse.json({ error: { code: "FORBIDDEN", message: "Insufficient permissions" } }, { status: 403 });
     }
 
     const { deleteStripeConnection } = await import("@/lib/db/queries");
@@ -130,6 +130,6 @@ export async function DELETE(req: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) ?? "Failed to disconnect Stripe" }, { status: 500 });
+    return NextResponse.json({ error: { code: "INTERNAL_SERVER_ERROR", message: err instanceof Error ? err.message : String(err) ?? "Failed to disconnect Stripe" } }, { status: 500 });
   }
 }
