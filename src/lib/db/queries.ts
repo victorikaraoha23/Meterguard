@@ -26,7 +26,7 @@ export function getMembersByOrganization(orgId: string) {
   return getDb().query.organizationMembers.findMany({
     where: eq(schema.organizationMembers.organizationId, orgId),
     with: { user: true },
-  });
+  } as any);
 }
 
 export function getMember(orgId: string, userId: string) {
@@ -256,7 +256,7 @@ export function getReconciliationRuns(orgId: string, limit = 50) {
     orderBy: [desc(schema.reconciliationRuns.startedAt)],
     limit,
     with: { job: true },
-  });
+  } as any);
 }
 
 // ===== Alert Rules =====

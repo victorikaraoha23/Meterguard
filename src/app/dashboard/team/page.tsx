@@ -14,7 +14,7 @@ export default async function TeamPage({
     members = await getDb().query.organizationMembers.findMany({
       where: eq(organizationMembers.organizationId, orgId),
       with: { user: true },
-    });
+    } as any);
   } catch {
     members = [];
   }
