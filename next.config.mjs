@@ -4,6 +4,7 @@ const nextConfig = {
     unoptimized: true,
   },
   productionBrowserSourceMaps: false,
+  swcMinify: false,
 };
 
 export default nextConfig;
