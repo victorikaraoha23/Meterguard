@@ -2,7 +2,7 @@ export const runtime = 'nodejs';
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { ingestionApiKeys } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
 import { hashToken, generateToken } from "@/lib/encryption";
@@ -24,7 +24,7 @@ export async function GET(req: Request) {
 
     const keys = await getDb().query.ingestionApiKeys.findMany({
       where: eq(ingestionApiKeys.organizationId, orgId),
-      orderBy: [(k) => k.createdAt],
+      orderBy: desc(ingestionApiKeys.createdAt),
     });
 
     // Never return the full key hash; return prefix and metadata only
