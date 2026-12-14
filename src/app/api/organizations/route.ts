@@ -24,7 +24,7 @@ export async function GET(req: Request) {
 
   return NextResponse.json({
     organizations: members.map((m) => {
-      const org = Array.isArray(m.organization) ? m.organization[0] : m.organization;
+      const org = (Array.isArray(m.organization) ? m.organization[0] : m.organization) as { id: string; name: string; slug: string } | null;
       if (!org) return null;
       return {
         id: org.id,
