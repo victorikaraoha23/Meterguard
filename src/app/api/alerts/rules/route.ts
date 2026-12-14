@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { alertRules } from "@/lib/db/schema";
-import { eq, and } from "drizzle-orm";
+import { eq, and, desc } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
 import { z } from "zod";
@@ -39,7 +39,7 @@ export async function GET(req: Request) {
 
     const rules = await getDb().query.alertRules.findMany({
       where: eq(alertRules.organizationId, orgId),
-      orderBy: [(r) => r.createdAt as unknown as Date],
+      orderBy: desc(alertRules.createdAt),
     });
 
     return NextResponse.json({ rules });
