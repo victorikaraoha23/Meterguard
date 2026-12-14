@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/db";
 import { stripeCustomers } from "@/lib/db/schema";
-import { eq } from "drizzle-orm";
+import { eq, asc } from "drizzle-orm";
 
 export default async function CustomersPage({
   searchParams,
@@ -14,7 +14,7 @@ export default async function CustomersPage({
   try {
     customers = await getDb().query.stripeCustomers.findMany({
       where: eq(stripeCustomers.organizationId, orgId),
-      orderBy: [(c) => c.stripeCustomerId],
+      orderBy: [asc(stripeCustomers.stripeCustomerId)],
     });
   } catch {
     customers = [];

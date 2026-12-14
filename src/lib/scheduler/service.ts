@@ -1,6 +1,6 @@
 import { getDb } from "@/lib/db";
-import { reconciliationJobs, reconciliationRuns, stripeConnections } from "@/lib/db/schema";
-import { eq, and, sql } from "drizzle-orm";
+import { reconciliationJobs, reconciliationRuns, stripeConnections, organizations } from "@/lib/db/schema";
+import { eq, and, sql, desc, asc } from "drizzle-orm";
 import { ReconciliationEngine } from "@/lib/reconciliation/engine";
 
 export interface JobResult {
@@ -59,7 +59,7 @@ export class SchedulerService {
         eq(reconciliationJobs.environment, environment),
         sql`${reconciliationJobs.status} IN ('scheduled', 'running')`
       ),
-      orderBy: [(j) => j.scheduledAt as any],
+      orderBy: [desc(reconciliationJobs.scheduledAt)],
       direction: "desc",
     });
 
@@ -147,7 +147,7 @@ export class SchedulerService {
 
     // Get all organizations with Stripe connections
     const orgs = await db.query.organizations.findMany({
-      orderBy: [(o) => o.name],
+      orderBy: [asc(organizations.name)],
     });
 
     for (const org of orgs) {

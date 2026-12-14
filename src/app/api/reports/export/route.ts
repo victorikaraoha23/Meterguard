@@ -2,7 +2,7 @@ export const runtime = 'nodejs';
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { reconciliationResults } from "@/lib/db/schema";
-import { eq, and, gte, lt } from "drizzle-orm";
+import { eq, and, gte, lt, desc } from "drizzle-orm";
 import { getSessionTokenFromRequest, verifySessionToken } from "@/lib/auth";
 import { getMember } from "@/lib/db/queries";
 
@@ -39,7 +39,7 @@ export async function GET(req: Request) {
 
     const results = await db.query.reconciliationResults.findMany({
       where: and(...conditions),
-      orderBy: [(r) => r.reconciledAt],
+      orderBy: [desc(reconciliationResults.reconciledAt)],
     });
 
     if (format === "csv") {
